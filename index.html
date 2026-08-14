@@ -3,112 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17324d">
-<title>SGX Buy Radar V7</title>
+<meta name="theme-color" content="#12395b">
+<title>SGX Buy Radar V8</title>
 <style>
-:root{--bg:#f3f6f9;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e7ec;--a:#176b9c;--green:#087f5b;--gbg:#e7f7f0;--yellow:#996c00;--ybg:#fff5d6;--red:#b42318;--rbg:#ffebe9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}header{background:linear-gradient(135deg,var(--a),#17324d);color:#fff;padding:24px 16px}.wrap{max-width:1550px;margin:auto;padding:0 14px}h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#e8f3fa}.bar{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:14px 0}.tools{display:flex;gap:8px;flex-wrap:wrap}button,input,select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}button{cursor:pointer}.primary{background:var(--a);color:#fff;border-color:var(--a)}.grid{display:grid;gap:12px}.metrics{grid-template-columns:repeat(5,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 4px 18px #1018280b}.label{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}.metric{font-size:22px;font-weight:800;margin-top:4px}.section{margin:18px 0}.section h2{font-size:18px;margin:0 0 10px}.notice{border:1px solid #cfe5f3;background:#eef6fb;border-radius:10px;padding:11px;line-height:1.5;font-size:12px}.ok{background:var(--gbg);border-color:#b8e7d4}.warn{background:var(--ybg);border-color:#ead38c}.badbox{background:var(--rbg);border-color:#f2b8b3}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#fff}table{border-collapse:collapse;width:100%;min-width:1450px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:11px;color:var(--muted);background:#fafbfc;position:sticky;top:0}td{font-size:12px}.sub{font-size:10px;color:var(--muted)}.price{font-size:14px;font-weight:800}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.badge{display:inline-block;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800}.buy{background:var(--gbg);color:var(--green)}.watch{background:var(--ybg);color:var(--yellow)}.avoid{background:var(--rbg);color:var(--red)}.chart{height:480px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.chart svg{width:100%;height:100%}.chartbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:9px}.events{display:grid;gap:8px}.event{display:grid;grid-template-columns:120px 1fr 1fr;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;font-size:12px}.themes{display:flex;gap:9px}.swatch{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px #cbd2dc;cursor:pointer}footer{color:var(--muted);font-size:11px;line-height:1.55;padding:20px 0 40px}@media(max-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}.chart{height:390px}.event{grid-template-columns:1fr}}
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e3e8ef;--blue:#1266a8;--blue2:#0b4778;--green:#087f5b;--gbg:#e8f7f1;--yellow:#946200;--ybg:#fff6d8;--red:#b42318;--rbg:#ffebe9;--shadow:0 8px 28px rgba(16,24,40,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.wrap{max-width:1600px;margin:auto;padding:0 14px}
+header{background:linear-gradient(135deg,#0d4e80,#142b44);color:#fff;padding:24px 0 20px}h1{margin:0;font-size:26px}.subtitle{margin:7px 0 0;color:#dbeaf5}.topbar{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:15px 0}.tools{display:flex;gap:8px;flex-wrap:wrap}button,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:10px 12px}button{cursor:pointer}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.notice{padding:12px 14px;border:1px solid #cfe2f0;background:#edf7fd;border-radius:12px;line-height:1.45}.ok{background:var(--gbg);border-color:#b9e4d4}.warn{background:var(--ybg);border-color:#ead38c}.badbox{background:var(--rbg);border-color:#efb9b3}
+.grid{display:grid;gap:12px}.metrics{grid-template-columns:repeat(5,1fr);margin:15px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:15px}.label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.metric{font-size:22px;font-weight:800;margin-top:5px}.section{margin:19px 0}.section h2{font-size:18px;margin:0 0 10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#fff}table{border-collapse:collapse;width:100%;min-width:1500px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}th{font-size:11px;color:var(--muted);background:#fafbfc;position:sticky;top:0;z-index:2}td{font-size:12px}.sub{font-size:10px;color:var(--muted)}.price{font-weight:800;font-size:14px}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.badge{display:inline-block;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:800}.buy{background:var(--gbg);color:var(--green)}.watch{background:var(--ybg);color:var(--yellow)}.avoid{background:var(--rbg);color:var(--red)}
+.chartHead{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.chartTitle{font-size:20px;font-weight:800}.chartMeta{display:flex;gap:10px;flex-wrap:wrap;margin:9px 0}.pill{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#fafbfc;font-size:11px}.chartbox{height:500px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.chartbox svg{width:100%;height:100%;display:block}.chartControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.chartControls button{padding:7px 10px}.chartControls .active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.twocol{display:grid;grid-template-columns:1.3fr .7fr;gap:12px}.event{display:grid;grid-template-columns:115px 1fr 1fr;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;font-size:12px;margin-bottom:8px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.green{background:var(--green)}.blue{background:var(--blue)}.gray{background:#98a2b3}
+details summary{cursor:pointer;font-weight:700}.themes{display:flex;gap:10px}.swatch{width:31px;height:31px;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px #cbd2dc}footer{font-size:11px;color:var(--muted);line-height:1.6;padding:20px 0 40px}
+@media(max-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}.twocol{grid-template-columns:1fr}}@media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}.chartbox{height:430px}.chartHead{grid-template-columns:1fr}.event{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>📊 SGX Buy Radar V7</h1><p>Near-live SGX monitor • native charts • buy ranges • dividends • earnings</p></div></header>
+<header><div class="wrap"><h1>📊 SGX Buy Radar V8</h1><p class="subtitle">SGX delayed quote monitor • richer intraday charts • buy / lock-in radar</p></div></header>
 <main class="wrap">
-<div class="bar"><div class="tools"><input id="q" placeholder="Search stock / ticker" oninput="render()"><select id="filter" onchange="render()"><option>ALL</option><option>BUY</option><option>WATCH</option><option>AVOID</option></select></div><div class="tools"><button class="primary" onclick="refresh()">↻ Refresh</button><button onclick="settings()">⚙ Data source</button></div></div>
-<div id="status" class="notice warn">🟡 Trying the free delayed/near-live source…</div>
-<div id="settings" class="card section" style="display:none">
-<h2>Data source</h2>
-<p>This V7 does <b>not</b> require TradingView or a Twelve Data key. It uses a public quote proxy for Yahoo Finance where the browser permits it. Yahoo Finance publishes SGX symbols with the <code>.SI</code> suffix; SGX quotes can be delayed, so this dashboard always shows the source timestamp. urlYahoo Finance Singaporehttps://sg.finance.yahoo.com/</p>
-<p><b>Important:</b> this is a testing build. If the public proxy is unavailable or Yahoo blocks the request, the dashboard will say so instead of showing fake live prices. For a reliable permanent app, the next step is a small server-side proxy with a licensed data feed.</p>
-</div>
+<div class="topbar"><div class="tools"><input id="search" placeholder="Search stock / ticker" oninput="renderTable()"><select id="filter" onchange="renderTable()"><option>ALL</option><option>BUY</option><option>WATCH</option><option>AVOID</option></select></div><div class="tools"><button class="primary" onclick="refreshAll()">↻ Refresh now</button><button onclick="toggleSettings()">⚙ Settings</button></div></div>
+<div id="status" class="notice warn">⏳ Connecting to quote sources…</div>
+<details id="settings" class="card section"><summary>Data-source & dashboard settings</summary>
+<p>V8 does not require a TradingView or Twelve Data key. It tries Yahoo Finance's SGX <code>.SI</code> chart feed and a public fallback proxy. Yahoo labels Singapore exchange quotes as delayed. The dashboard shows the source status instead of inventing a price.</p>
+<p><b>For a production app:</b> a server-side proxy with a licensed market-data feed is more reliable than browser-side public endpoints. Never put a private API key directly into a public GitHub HTML file.</p>
+</details>
 
 <div class="grid metrics">
-<div class="card"><div class="label">BUY</div><div class="metric" id="buyN">-</div></div>
-<div class="card"><div class="label">WATCH</div><div class="metric" id="watchN">-</div></div>
-<div class="card"><div class="label">DON'T CHASE</div><div class="metric" id="avoidN">-</div></div>
-<div class="card"><div class="label">Closest lock-in</div><div class="metric" style="font-size:17px" id="closest">-</div></div>
-<div class="card"><div class="label">Last update</div><div class="metric" style="font-size:14px" id="last">-</div></div>
+<div class="card"><div class="label">BUY / STRONG BUY</div><div class="metric" id="buyN">—</div></div>
+<div class="card"><div class="label">WATCH</div><div class="metric" id="watchN">—</div></div>
+<div class="card"><div class="label">DON'T CHASE</div><div class="metric" id="avoidN">—</div></div>
+<div class="card"><div class="label">Closest to lock-in</div><div class="metric" style="font-size:16px" id="closest">—</div></div>
+<div class="card"><div class="label">Last update</div><div class="metric" style="font-size:14px" id="last">—</div></div>
 </div>
 
-<section class="section"><h2>📈 Intraday trend</h2><div class="card">
-<div class="chartbar"><select id="symbol" onchange="loadChart()"></select><span id="chartStatus" class="sub">Select a stock</span></div>
-<div id="chart" class="chart"><div style="padding:30px;color:#667085">Loading…</div></div>
+<section class="section"><h2>📈 Detailed intraday chart</h2><div class="card">
+<div class="chartHead"><div><div class="chartTitle" id="chartName">Select a stock</div><div class="sub" id="chartStatus">Waiting for quote data</div></div><select id="chartSelect" onchange="drawChart()"></select></div>
+<div class="chartControls"><span class="sub">Period:</span><button id="p1" onclick="setPeriod('1d')">1D</button><button id="p5" class="active" onclick="setPeriod('1d')">Intraday</button><span class="sub">Reference:</span><span class="legend"><span><i class="dot green"></i>Lock-in</span><span><i class="dot blue"></i>Price</span><span><i class="dot gray"></i>Previous close</span></span></div>
+<div id="chartbox" class="chartbox"><div style="padding:35px;color:#667085">Loading chart…</div></div>
+<div class="chartMeta" id="chartMeta"></div>
 </div></section>
 
-<section class="section"><h2>⭐ Buy radar</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Stock</th><th>Price</th><th>Today</th><th>Buy range</th><th>⭐ Lock-in</th><th>Strong buy</th><th>Distance</th><th>Dividend</th><th>Ex-date</th><th>Earnings</th><th>Trend</th><th>Signal</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section class="section"><h2>📅 Events</h2><div id="events" class="events"></div></section>
-<section class="section"><h2>🧭 How to use</h2><div class="card" style="line-height:1.6"><b>BUY</b> = current price is inside the preferred range. <b>WATCH</b> = wait for a better entry. <b>DON'T CHASE</b> = price is above the preferred range. <b>STRONG BUY</b> = price has reached the stronger target. These are your dashboard rules, not guarantees. Reassess after earnings, dividends and material news.</div></section>
-<section class="section"><h2>🎨 Theme</h2><div class="card"><div class="themes"><span class="swatch" style="background:#176b9c" onclick="theme('#176b9c','#f3f6f9')"></span><span class="swatch" style="background:#087f5b" onclick="theme('#087f5b','#f2f8f5')"></span><span class="swatch" style="background:#172033" onclick="theme('#172033','#eef1f6')"></span><span class="swatch" style="background:#7541c8" onclick="theme('#7541c8','#f6f4fa')"></span></div></div></section>
+<section class="section"><h2>⭐ Buy radar</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Stock</th><th>Price</th><th>Today</th><th>Buy range</th><th>⭐ Lock-in</th><th>Strong buy</th><th>To lock-in</th><th>Dividend</th><th>Ex-date</th><th>Earnings</th><th>Trend</th><th>Signal</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 
+<div class="twocol section"><div><h2>📅 Upcoming events</h2><div id="eventStatus" class="sub" style="margin:-4px 0 9px">Events not updated yet</div><div id="events"></div></div><div><h2>🧠 Decision rules</h2><div class="card" style="line-height:1.6"><b>STRONG BUY:</b> at/below strong-buy level.<br><b>BUY:</b> inside preferred buy range.<br><b>WATCH:</b> below the range but not yet at the stronger target, or no quote.<br><b>DON'T CHASE:</b> above the preferred range.<br><br>Dividend/ex-dividend and earnings dates are context, not guarantees. Reassess around material announcements.</div></div></div>
+
+<section class="section"><h2>🎨 Theme</h2><div class="card"><div class="themes"><span class="swatch" style="background:#1266a8" onclick="theme('#1266a8','#f4f7fb')"></span><span class="swatch" style="background:#087f5b" onclick="theme('#087f5b','#f2f8f5')"></span><span class="swatch" style="background:#172033" onclick="theme('#172033','#eef1f6')"></span><span class="swatch" style="background:#7541c8" onclick="theme('#7541c8','#f7f4fb')"></span></div></div></section>
 <footer>
-<b>Why this version is different:</b> it does not pretend that a hard-coded number is live. Yahoo Finance's SGX pages explicitly identify SGX quotes and can indicate when the quote is delayed; Yahoo's help also explains that quote pages can show whether data is real-time or delayed. citeturn0search7turn0search11
-<br><br>
-For a production app, use a licensed feed/server-side proxy. SGX is the authoritative exchange and its real-time data is a licensed service. citeturn0news36
+<b>Event data note:</b> V9 attempts to refresh earnings and dividend/ex-dividend events whenever the page loads and every 5 minutes while open. Yahoo Finance provides an Events Calendar for earnings and corporate events; event dates returned by the calendar are treated as estimated unless an official company announcement is available. urlYahoo Finance Events Calendarhttps://sg.finance.yahoo.com/calendar/earnings/<br><br><b>Data note:</b> Yahoo Finance SGX data can be delayed. This dashboard is for monitoring and decision support, not exchange-grade real-time trading. If the browser blocks the public endpoint, the dashboard will show 0/x rather than fabricate a quote.
 </footer>
 </main>
 
 <script>
 const stocks=[
-{name:"UOB",t:"U11",y:"U11.SI",price:null,chg:null,min:40.60,max:41.30,lock:41,strong:40.60,div:"$0.88",ex:"17 Aug 2026",earn:"6 Aug 2026",trend:"Lagging peers",rank:1},
-{name:"Singtel",t:"Z74",y:"Z74.SI",price:null,chg:null,min:4.15,max:4.30,lock:4.25,strong:4.15,div:"TBC",ex:"TBC",earn:"12 Aug 2026",trend:"Positive",rank:2},
-{name:"CICT",t:"C38U",y:"C38U.SI",price:null,chg:null,min:2.35,max:2.42,lock:2.40,strong:2.30,div:"$0.0204",ex:"19 Aug 2026",earn:"12 Aug 2026",trend:"DPU +7.1%",rank:3},
-{name:"Sembcorp",t:"U96",y:"U96.SI",price:null,chg:null,min:5.30,max:5.55,lock:5.50,strong:5.30,div:"$0.11",ex:"21 Aug 2026",earn:"13 Aug 2026",trend:"Profit pressure",rank:4},
-{name:"ST Engineering",t:"S63",y:"S63.SI",price:null,chg:null,min:10.20,max:10.45,lock:10.30,strong:10,div:"$0.05",ex:"21 Aug 2026",earn:"13 Aug 2026",trend:"Positive",rank:5},
-{name:"OCBC",t:"O39",y:"O39.SI",price:null,chg:null,min:30.70,max:31.20,lock:30.90,strong:30.50,div:"$0.47",ex:"17 Aug 2026",earn:"5 Aug 2026",trend:"Strong",rank:6},
-{name:"DBS",t:"D05",y:"D05.SI",price:null,chg:null,min:72,max:74,lock:73,strong:71.50,div:"$0.81",ex:"14 Aug 2026",earn:"6 Aug 2026",trend:"Strong / high",rank:7},
-{name:"DFI Retail",t:"D01",y:"D01.SI",price:null,chg:null,min:3.50,max:3.70,lock:3.60,strong:3.50,div:"US$0.062",ex:"20 Aug 2026",earn:"30 Jul 2026",trend:"Turnaround",rank:8},
-{name:"Genting Singapore",t:"G13",y:"G13.SI",price:null,chg:null,min:.58,max:.62,lock:.60,strong:.58,div:"$0.02",ex:"27 Aug 2026",earn:"13 Aug 2026",trend:"Speculative",rank:9}
+{name:"UOB",t:"U11",y:"U11.SI",min:40.60,max:41.30,lock:41,strong:40.60,div:"S$0.88",ex:"17 Aug 2026",earn:"6 Aug 2026",trend:"Banking / post-results",rank:1},
+{name:"Singtel",t:"Z74",y:"Z74.SI",min:4.15,max:4.30,lock:4.25,strong:4.15,div:"TBC",ex:"TBC",earn:"12 Aug 2026",trend:"Positive",rank:2},
+{name:"CICT",t:"C38U",y:"C38U.SI",min:2.35,max:2.42,lock:2.40,strong:2.30,div:"S$0.0204",ex:"19 Aug 2026",earn:"12 Aug 2026",trend:"DPU focus",rank:3},
+{name:"Sembcorp",t:"U96",y:"U96.SI",min:5.30,max:5.55,lock:5.50,strong:5.30,div:"S$0.11",ex:"21 Aug 2026",earn:"13 Aug 2026",trend:"Post-results volatility",rank:4},
+{name:"ST Engineering",t:"S63",y:"S63.SI",min:10.20,max:10.45,lock:10.30,strong:10.00,div:"S$0.05",ex:"21 Aug 2026",earn:"13 Aug 2026",trend:"Defensive / growth",rank:5},
+{name:"OCBC",t:"O39",y:"O39.SI",min:30.70,max:31.20,lock:30.90,strong:30.50,div:"S$0.47",ex:"17 Aug 2026",earn:"5 Aug 2026",trend:"Strong",rank:6},
+{name:"DBS",t:"D05",y:"D05.SI",min:72,max:74,lock:73,strong:71.50,div:"S$0.81",ex:"14 Aug 2026",earn:"6 Aug 2026",trend:"Strong / high",rank:7},
+{name:"DFI Retail",t:"D01",y:"D01.SI",min:3.50,max:3.70,lock:3.60,strong:3.50,div:"US$0.062",ex:"20 Aug 2026",earn:"30 Jul 2026",trend:"Turnaround",rank:8},
+{name:"Genting Singapore",t:"G13",y:"G13.SI",min:.58,max:.62,lock:.60,strong:.58,div:"S$0.02",ex:"27 Aug 2026",earn:"13 Aug 2026",trend:"Higher risk",rank:9}
 ];
+let currentPeriod="1d";
 
-function money(v){return v==null?"—":(v<1?Number(v).toFixed(3):Number(v).toFixed(2))}
-function signal(s){if(s.price==null)return["NO DATA","watch"];if(s.price<=s.strong)return["STRONG BUY","buy"];if(s.price>=s.min&&s.price<=s.max)return["BUY","buy"];if(s.price<s.min)return["WATCH","watch"];return["DON'T CHASE","avoid"]}
-function render(){
-let q=document.getElementById("q").value.toLowerCase(),f=document.getElementById("filter").value,b="",counts={buy:0,watch:0,avoid:0},near=null;
-stocks.forEach(s=>{let [lab,cl]=signal(s),cat=cl==="buy"?"BUY":cl==="watch"?"WATCH":"AVOID";counts[cl]++;if(s.price!=null&&(!near||Math.abs(s.price-s.lock)<Math.abs(near.price-near.lock)))near=s;if(q&&!(`${s.name} ${s.t}`.toLowerCase().includes(q)))return;if(f!=="ALL"&&f!==cat)return;let d=s.price==null?null:(s.price-s.lock)/s.lock*100;
-b+=`<tr><td>${s.rank}</td><td><b>${s.name}</b><div class="sub">${s.t}</div></td><td class="price">$${money(s.price)}</td><td class="${s.chg>=0?'good':'bad'}">${s.chg==null?'—':(s.chg>=0?'+':'')+Number(s.chg).toFixed(2)+'%'}</td><td>$${money(s.min)}–$${money(s.max)}</td><td><b>$${money(s.lock)}</b></td><td>$${money(s.strong)}</td><td class="${d!=null&&d<=0?'good':'bad'}">${d==null?'—':(d>=0?'+':'')+d.toFixed(1)+'%'}</td><td>${s.div}</td><td>${s.ex}</td><td>${s.earn}</td><td>${s.trend}</td><td><span class="badge ${cl}">${lab}</span></td></tr>`});
-document.getElementById("rows").innerHTML=b;document.getElementById("buyN").textContent=counts.buy;document.getElementById("watchN").textContent=counts.watch;document.getElementById("avoidN").textContent=counts.avoid;document.getElementById("closest").textContent=near?near.name+" $"+money(near.price):"—";events()
+function money(v){return v==null?"—":(Math.abs(v)<1?Number(v).toFixed(3):Number(v).toFixed(2))}
+function getSignal(s){
+ if(s.price==null)return["NO DATA","watch"];
+ if(s.price<=s.strong)return["STRONG BUY","buy"];
+ if(s.price>=s.min&&s.price<=s.max)return["BUY","buy"];
+ if(s.price<s.min)return["WATCH","watch"];
+ return["DON'T CHASE","avoid"];
 }
-function events(){let a=[];stocks.forEach(s=>{if(s.ex!=="TBC")a.push([s.ex,s.name,"Ex-dividend",s.div]);a.push([s.earn,s.name,"Earnings",s.trend])});document.getElementById("events").innerHTML=a.map(x=>`<div class="event"><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]} — ${x[3]}</span></div>`).join("")}
+function renderTable(){
+ const q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value;
+ let html="",c={buy:0,watch:0,avoid:0},closest=null;
+ stocks.forEach(s=>{
+  let [lab,cl]=getSignal(s);c[cl]++;
+  if(s.price!=null&&(!closest||Math.abs(s.price-s.lock)/s.lock<Math.abs(closest.price-closest.lock)/closest.lock))closest=s;
+  let cat=cl==="buy"?"BUY":cl==="watch"?"WATCH":"AVOID";
+  if(q&&!`${s.name} ${s.t}`.toLowerCase().includes(q))return;
+  if(f!=="ALL"&&f!==cat)return;
+  let d=s.price==null?null:(s.price-s.lock)/s.lock*100;
+  html+=`<tr><td>${s.rank}</td><td><b>${s.name}</b><div class="sub">${s.t} • ${s.y}</div></td><td class="price">$${money(s.price)}</td><td class="${s.chg>=0?'good':'bad'}">${s.chg==null?'—':(s.chg>=0?'+':'')+s.chg.toFixed(2)+'%'}</td><td>$${money(s.min)}–$${money(s.max)}</td><td><b>$${money(s.lock)}</b></td><td>$${money(s.strong)}</td><td class="${d!=null&&d<=0?'good':'bad'}">${d==null?'—':(d>=0?'+':'')+d.toFixed(1)+'%'}</td><td>${s.div}</td><td>${s.ex}</td><td>${s.earn}</td><td>${s.trend}</td><td><span class="badge ${cl}">${lab}</span></td></tr>`;
+ });
+ document.getElementById("rows").innerHTML=html||'<tr><td colspan="13">No matching stocks.</td></tr>';
+ document.getElementById("buyN").textContent=c.buy;document.getElementById("watchN").textContent=c.watch;document.getElementById("avoidN").textContent=c.avoid;
+ document.getElementById("closest").textContent=closest?closest.name+" $"+money(closest.price):"—";
+ renderEvents();
+}
 
-async function yahoo(symbol){
-const endpoints=[
-`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1m&range=1d`,
-`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=5m&range=1d`
-];
-for(const url of endpoints){try{let r=await fetch(url);if(!r.ok)continue;let j=await r.json(),x=j.chart.result&&j.chart.result[0];if(x)return x}catch(e){}}
-return null
+const eventState={items:[],updated:null,source:""};
+function isoDate(d){return d?new Date(d).toISOString().slice(0,10):null}
+function fmtDate(d){if(!d)return"—";let x=new Date(d+"T00:00:00");return isNaN(x)?d:x.toLocaleDateString("en-SG",{day:"2-digit",month:"short",year:"numeric"})}
+function daysUntil(ds){if(!ds)return null;let a=new Date();a.setHours(0,0,0,0);let b=new Date(ds+"T00:00:00");return Math.ceil((b-a)/86400000)}
+function eventBadge(n){if(n==null)return"";if(n<0)return`<span class="badge avoid">PASSED</span>`;if(n<=7)return`<span class="badge avoid">${n===0?"TODAY":n+" DAYS"}</span>`;if(n<=30)return`<span class="badge watch">${n+" DAYS"}</span>`;return`<span class="badge buy">${n+" DAYS"}</span>`}
+function eventStatus(source,confidence){
+ return confidence==="CONFIRMED"?`<span class="badge buy">CONFIRMED</span>`:`<span class="badge watch">${confidence||"ESTIMATED"}</span>`
 }
-async function viaProxy(symbol){
-const base="https://api.allorigins.win/raw?url="+encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?interval=5m&range=1d`);
-try{let r=await fetch(base);if(!r.ok)return null;let j=await r.json();return j.chart.result&&j.chart.result[0]}catch(e){return null}
+function renderEvents(){
+ const today=new Date();today.setHours(0,0,0,0);
+ let items=eventState.items.filter(e=>e.date && new Date(e.date+"T00:00:00")>=today)
+   .sort((a,b)=>a.date.localeCompare(b.date));
+ const next=items.slice(0,12);
+ const el=document.getElementById("events");
+ if(!next.length){
+   el.innerHTML=`<div class="card">No future events were returned. <b>Refresh now</b> to retry the event sources.</div>`;
+ }else{
+   el.innerHTML=next.map(e=>{
+    const n=daysUntil(e.date);
+    return `<div class="event"><b>${fmtDate(e.date)}<br>${eventBadge(n)}</b><span><b>${e.name}</b><br><span class="sub">${e.ticker}</span></span><span><b>${e.type}</b> ${eventStatus(e.source,e.confidence)}<br><span class="sub">${e.detail||""}</span></span></div>`;
+   }).join("");
+ }
+ const es=document.getElementById("eventStatus");
+ if(es)es.textContent=eventState.updated?`Events updated ${eventState.updated.toLocaleTimeString()} • ${eventState.source}`:"Events not updated yet";
 }
-function applyData(s,x){
-if(!x||!x.meta)return false;let m=x.meta;
-if(m.regularMarketPrice!=null)s.price=Number(m.regularMarketPrice);else if(x.indicators?.quote?.[0]?.close?.length){let c=x.indicators.quote[0].close.filter(v=>v!=null);if(c.length)s.price=Number(c[c.length-1])}
-if(m.regularMarketChangePercent!=null)s.chg=Number(m.regularMarketChangePercent);
-else if(m.previousClose&&s.price!=null)s.chg=(s.price-m.previousClose)/m.previousClose*100;
-return s.price!=null
+async function yahooEvents(s){
+ const urls=[
+  `https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(s.y)}?modules=calendarEvents,summaryDetail`,
+  `https://query2.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(s.y)}?modules=calendarEvents,summaryDetail`
+ ];
+ for(const u of urls){
+  try{let r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;let j=await r.json();let q=j.quoteSummary?.result?.[0];if(q)return q}catch(e){}
+ }
+ return null;
 }
-async function refresh(){
-document.getElementById("status").className="notice warn";document.getElementById("status").textContent="⏳ Updating quotes…";let ok=0;
-for(const s of stocks){let x=await yahoo(s.y);if(!x)x=await viaProxy(s.y);if(applyData(s,x)){ok++;s.chart=x}else{s.chart=null}}
-render();document.getElementById("last").textContent=new Date().toLocaleTimeString();
-document.getElementById("status").className="notice "+(ok===9?"ok":ok?"warn":"badbox");document.getElementById("status").textContent=ok?`🟢 Quote data received for ${ok}/9 stocks. Source: Yahoo Finance / fallback proxy. The quote may be delayed.`:"🔴 0/9 quotes received. Your browser or network is blocking the data source. Use the fallback note below; the HTML itself is working.";
-loadChart()
+async function yahooEventsProxy(s){
+ const target=`https://query1.finance.yahoo.com/v10/finance/quoteSummary/${s.y}?modules=calendarEvents,summaryDetail`;
+ const urls=[
+  `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
+  `https://corsproxy.io/?${encodeURIComponent(target)}`
+ ];
+ for(const u of urls){
+  try{let r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;let j=await r.json();let q=j.quoteSummary?.result?.[0];if(q)return q}catch(e){}
+ }
+ return null;
 }
-function loadChart(){
-const s=stocks.find(x=>x.t===document.getElementById("symbol").value)||stocks[0],x=s.chart;
-if(!x){document.getElementById("chartStatus").textContent="No intraday data";document.getElementById("chart").innerHTML='<div style="padding:30px;color:#667085">No chart data returned for this stock.</div>';return}
-let q=x.indicators?.quote?.[0],p=[];for(let i=0;i<(x.timestamp||[]).length;i++){let v=q.close[i];if(v!=null)p.push({t:x.timestamp[i],v:Number(v)})}
-if(p.length<2){document.getElementById("chart").innerHTML='<div style="padding:30px;color:#667085">Insufficient intraday data.</div>';return}
-let w=1100,h=440,pad=55,lo=Math.min(...p.map(a=>a.v)),hi=Math.max(...p.map(a=>a.v)),rv=hi-lo||1,path=p.map((a,i)=>`${pad+i*(w-2*pad)/(p.length-1)},${h-pad-(a.v-lo)/rv*(h-2*pad)}`).join(" "),ly=h-pad-(s.lock-lo)/rv*(h-2*pad);
-document.getElementById("chartStatus").textContent=`${p.length} intraday points • ${new Date(p[p.length-1].t*1000).toLocaleTimeString()}`;
-document.getElementById("chart").innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect width="100%" height="100%" fill="#fff"/><g stroke="#e4e7ec">${[0,1,2,3,4].map(i=>`<line x1="${pad}" x2="${w-pad}" y1="${pad+i*(h-2*pad)/4}" y2="${pad+i*(h-2*pad)/4}"/>`).join("")}</g><line x1="${pad}" x2="${w-pad}" y1="${ly}" y2="${ly}" stroke="#087f5b" stroke-dasharray="7 6"/><text x="${pad+8}" y="${Math.max(18,ly-6)}" fill="#087f5b" font-size="14">Lock-in $${money(s.lock)}</text><polyline points="${path}" fill="none" stroke="#176b9c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="${pad}" y="28" fill="#172033" font-size="20" font-weight="700">${s.name} (${s.t})</text><text x="${w-pad-150}" y="28" fill="#172033" font-size="18" font-weight="700">$${money(s.price)}</text></svg>`
+async function fetchEventFeed(){
+ let out=[];
+ for(const s of stocks){
+  let q=await yahooEvents(s);if(!q)q=await yahooEventsProxy(s);
+  if(!q)continue;
+  const ce=q.calendarEvents||{};
+  const earnings=ce.earnings?.earningsDate||[];
+  // Yahoo calendarEvents can return one or two earnings dates. Keep future ones.
+  earnings.forEach(x=>{
+    const d=x.raw?new Date(x.raw*1000).toISOString().slice(0,10):null;
+    if(d)out.push({date:d,name:s.name,ticker:s.t,type:"Earnings",detail:"Next earnings date from Yahoo calendar",confidence:"ESTIMATED",source:"Yahoo"});
+  });
+  const ex=ce.exDividendDate?.raw?new Date(ce.exDividendDate.raw*1000).toISOString().slice(0,10):null;
+  const pay=ce.dividendDate?.raw?new Date(ce.dividendDate.raw*1000).toISOString().slice(0,10):null;
+  if(ex)out.push({date:ex,name:s.name,ticker:s.t,type:"Ex-dividend",detail:pay?`Payment date: ${fmtDate(pay)}`:"Dividend event",confidence:"ESTIMATED",source:"Yahoo"});
+  if(pay)out.push({date:pay,name:s.name,ticker:s.t,type:"Dividend payment",detail:"Dividend payment date",confidence:"ESTIMATED",source:"Yahoo"});
+ }
+ // Remove duplicate event records
+ const seen=new Set();
+ eventState.items=out.filter(e=>{let k=[e.ticker,e.type,e.date].join("|");if(seen.has(k))return false;seen.add(k);return true});
+ eventState.updated=new Date();eventState.source="Yahoo Finance calendar";
+ renderEvents();
 }
-function settings(){let e=document.getElementById("settings");e.style.display=e.style.display==="none"?"block":"none"}
-function theme(a,b){document.documentElement.style.setProperty("--a",a);document.documentElement.style.setProperty("--bg",b);localStorage.setItem("theme",JSON.stringify({a,b}))}
-try{let t=JSON.parse(localStorage.getItem("theme"));if(t)theme(t.a,t.b)}catch(e){}
-document.getElementById("symbol").innerHTML=stocks.map(s=>`<option value="${s.t}">${s.name} (${s.t})</option>`).join("");
-render();refresh();setInterval(refresh,60000);
+async function refreshEvents(){
+ const es=document.getElementById("eventStatus");
+ if(es)es.textContent="Updating earnings & dividend events…";
+ await fetchEventFeed();
+ if(es)es.textContent=`Events updated ${eventState.updated.toLocaleTimeString()} • Yahoo Finance calendar`;
+}
+function chartDataFrom(x){
+ if(!x||!x.timestamp||!x.indicators?.quote?.[0])return [];
+ const q=x.indicators.quote[0],a=[];
+ for(let i=0;i<x.timestamp.length;i++){let v=q.close?.[i];if(v!=null)a.push({t:x.timestamp[i],v:Number(v),o:q.open?.[i],h:q.high?.[i],l:q.low?.[i],vol:q.volume?.[i]})}
+ return a;
+}
+async function fetchDirect(s){
+ const urls=[
+ `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s.y)}?interval=5m&range=1d&includePrePost=false`,
+ `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s.y)}?interval=5m&range=1d&includePrePost=false`,
+ `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s.y)}?interval=1m&range=1d&includePrePost=false`
+ ];
+ for(const u of urls){try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const j=await r.json();if(j.chart?.result?.[0])return j.chart.result[0]}catch(e){}}
+ return null;
+}
+async function fetchProxy(s){
+ const target=`https://query1.finance.yahoo.com/v8/finance/chart/${s.y}?interval=5m&range=1d&includePrePost=false`;
+ const urls=[
+ `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
+ `https://corsproxy.io/?${encodeURIComponent(target)}`
+ ];
+ for(const u of urls){try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const j=await r.json();if(j.chart?.result?.[0])return j.chart.result[0]}catch(e){}}
+ return null;
+}
+function apply(s,x){
+ if(!x)return false;
+ const meta=x.meta||{},a=chartDataFrom(x);
+ let p=meta.regularMarketPrice;
+ if(p==null&&a.length)p=a[a.length-1].v;
+ if(p==null)return false;
+ s.price=Number(p);
+ if(meta.regularMarketChangePercent!=null)s.chg=Number(meta.regularMarketChangePercent);
+ else if(meta.previousClose)s.chg=(s.price-meta.previousClose)/meta.previousClose*100;
+ else if(a.length>1){let first=a[0].v;s.chg=(s.price-first)/first*100}
+ s.prev=meta.previousClose??(a.length?a[0].v:null);s.chart=x;s.chartPoints=a;s.currency=meta.currency||"SGD";s.sourceTime=meta.regularMarketTime?new Date(meta.regularMarketTime*1000):new Date();
+ return true;
+}
+async function refreshAll(){
+ const status=document.getElementById("status");status.className="notice warn";status.textContent="⏳ Trying Yahoo SGX endpoints and fallbacks…";
+ let ok=0,failed=[];
+ for(const s of stocks){
+  let x=await fetchDirect(s);if(!x)x=await fetchProxy(s);
+  if(apply(s,x))ok++;else failed.push(s.t);
+ }
+ renderTable();document.getElementById("last").textContent=new Date().toLocaleTimeString(); await refreshEvents();
+ if(ok===9){status.className="notice ok";status.textContent="🟢 9/9 quotes received. Yahoo SGX data is delayed; chart timestamps show the latest returned point."}
+ else if(ok>0){status.className="notice warn";status.textContent=`🟡 ${ok}/9 quotes received. Missing: ${failed.join(", ")}. The source is working, but some browser/API requests were blocked or unavailable.`}
+ else{status.className="notice badbox";status.textContent="🔴 0/9 quotes received. Your browser/network is blocking the public data route. The dashboard is not showing invented prices."}
+ drawChart();
+}
+function setPeriod(p){currentPeriod=p;document.getElementById("p5").classList.add("active");drawChart()}
+function drawChart(){
+ const s=stocks.find(x=>x.t===document.getElementById("chartSelect").value)||stocks[0];
+ document.getElementById("chartName").textContent=`${s.name} (${s.t})`;
+ if(!s.chartPoints||s.chartPoints.length<2){document.getElementById("chartStatus").textContent="No intraday data returned for this stock";document.getElementById("chartbox").innerHTML='<div style="padding:35px;color:#667085">No chart data. Try Refresh now.</div>';document.getElementById("chartMeta").innerHTML="";return}
+ const a=s.chartPoints.filter(x=>x.v!=null),w=1200,h=470,padL=65,padR=28,padT=55,padB=55;
+ let lo=Math.min(...a.map(x=>x.v),s.lock,s.prev||a[0].v),hi=Math.max(...a.map(x=>x.v),s.lock,s.prev||a[0].v),range=hi-lo||1;
+ const x=i=>padL+i*(w-padL-padR)/(a.length-1),y=v=>padT+(hi-v)/range*(h-padT-padB);
+ const path=a.map((p,i)=>`${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+ const lockY=y(s.lock),prevY=s.prev!=null?y(s.prev):null;
+ const grid=[0,1,2,3,4].map(i=>{let yy=padT+i*(h-padT-padB)/4,val=hi-i*range/4;return `<line x1="${padL}" x2="${w-padR}" y1="${yy}" y2="${yy}" stroke="#e5e7eb"/><text x="${padL-8}" y="${yy+4}" text-anchor="end" fill="#667085" font-size="12">${money(val)}</text>`}).join("");
+ const labels=[0,Math.floor(a.length/2),a.length-1].map(i=>`<text x="${x(i)}" y="${h-20}" text-anchor="middle" fill="#667085" font-size="11">${new Date(a[i].t*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</text>`).join("");
+ let volMax=Math.max(...a.map(p=>p.vol||0),1),bars=a.map((p,i)=>{if(!p.vol)return"";let bw=Math.max(1,(w-padL-padR)/a.length*.65),bh=(p.vol/volMax)*60;return `<rect x="${x(i)-bw/2}" y="${h-padB-bh}" width="${bw}" height="${bh}" fill="#d6e4f0" opacity=".75"/>`}).join("");
+ const last=a[a.length-1],delta=s.chg;
+ document.getElementById("chartStatus").textContent=`${a.length} points • latest ${new Date(last.t*1000).toLocaleTimeString()} • ${delta==null?"":(delta>=0?"+":"")+delta.toFixed(2)+"% today"}`;
+ document.getElementById("chartMeta").innerHTML=`<span class="pill">Last <b>$${money(s.price)}</b></span><span class="pill">Previous close <b>$${money(s.prev)}</b></span><span class="pill">Lock-in <b>$${money(s.lock)}</b></span><span class="pill">Buy <b>$${money(s.min)}–$${money(s.max)}</b></span><span class="pill">Strong buy <b>$${money(s.strong)}</b></span><span class="pill">Today <b class="${delta>=0?'good':'bad'}">${delta==null?'—':(delta>=0?'+':'')+delta.toFixed(2)+'%'}</b></span>`;
+ document.getElementById("chartbox").innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect width="100%" height="100%" fill="#fff"/><text x="${padL}" y="27" fill="#172033" font-size="17" font-weight="800">${s.name} • 5-minute intraday</text><text x="${w-padR}" y="27" text-anchor="end" fill="#667085" font-size="11">Yahoo SGX delayed data</text>${grid}${bars}${prevY!=null?`<line x1="${padL}" x2="${w-padR}" y1="${prevY}" y2="${prevY}" stroke="#98a2b3" stroke-dasharray="4 5"/><text x="${w-padR-5}" y="${prevY-5}" text-anchor="end" fill="#667085" font-size="11">Prev close ${money(s.prev)}</text>`:""}<line x1="${padL}" x2="${w-padR}" y1="${lockY}" y2="${lockY}" stroke="#087f5b" stroke-width="2" stroke-dasharray="8 5"/><text x="${w-padR-5}" y="${Math.max(42,lockY-6)}" text-anchor="end" fill="#087f5b" font-size="11" font-weight="700">LOCK-IN ${money(s.lock)}</text><polyline points="${path}" fill="none" stroke="#1266a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(a.length-1)}" cy="${y(last.v)}" r="5" fill="#1266a8"/>${labels}</svg>`;
+}
+function toggleSettings(){let e=document.getElementById("settings");e.open=!e.open}
+function theme(a,b){document.documentElement.style.setProperty("--blue",a);document.documentElement.style.setProperty("--bg",b);localStorage.setItem("sgxTheme",JSON.stringify({a,b}))}
+try{let t=JSON.parse(localStorage.getItem("sgxTheme"));if(t)theme(t.a,t.b)}catch(e){}
+document.getElementById("chartSelect").innerHTML=stocks.map(s=>`<option value="${s.t}">${s.name} (${s.t})</option>`).join("");
+renderTable();refreshAll();setInterval(refreshAll,60000);setInterval(refreshEvents,300000);
 </script>
-</body>
-</html>
+</body></html>
