@@ -1,9 +1,10 @@
 <!doctype html>
+<!-- SGX Buy Radar V13.1 — frontend matched to dynamic Cloudflare Worker -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SGX Buy Radar V12</title>
+<title>SGX Buy Radar V13.1</title>
 <style>
 :root{--bg:#0b1220;--card:#111c2e;--card2:#17243a;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;--border:#26364f}
 [data-theme=bloomberg]{--bg:#050505;--card:#101010;--card2:#181818;--text:#f5f5f5;--muted:#aaa;--primary:#f59e0b;--good:#00d084;--warn:#ffd166;--bad:#ff4d4d;--border:#303030}
@@ -21,7 +22,7 @@ h1{margin:0;font-size:28px}.sub,.muted{color:var(--muted)}.actions{display:flex;
 .top{display:flex;justify-content:space-between;gap:12px}.name{font-weight:750;font-size:17px}.ticker{font-size:12px;color:var(--muted);margin-top:3px}.price{font-size:27px;font-weight:800;margin-top:12px}
 .good{color:var(--good)}.bad{color:var(--bad)}.neutral{color:var(--muted)}.signal{padding:6px 9px;border-radius:8px;font-weight:700;font-size:12px;height:max-content}.watch{background:rgba(245,158,11,.14);color:var(--warn)}.nodata{background:rgba(239,68,68,.14);color:var(--bad)}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.meta div{background:var(--card2);padding:9px;border-radius:10px}.meta small{display:block;color:var(--muted);font-size:11px}.meta strong{display:block;margin-top:2px}
-.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px}.diagok{color:var(--good);font-weight:700}.diagbad{color:var(--bad);font-weight:700}.banner{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px;margin:10px 0;color:var(--muted);line-height:1.45}.banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}
 .search{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin:14px 0}.result{display:flex;justify-content:space-between;align-items:center;padding:11px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card2)}.result small{display:block;color:var(--muted);margin-top:3px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tag{padding:5px 8px;border-radius:999px;border:1px solid var(--border);font-size:12px;background:var(--card);color:var(--text)}
 footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:700px){header{display:block}.actions{justify-content:flex-start;margin-top:12px}.wrap{padding:14px}.grid{grid-template-columns:1fr}}
@@ -41,10 +42,10 @@ footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(ma
 <div class="status">
 <div class="pill">API: <b id="apiStatus">Checking…</b></div><div class="pill">Quotes: <b id="quoteStatus">—</b></div><div class="pill">Quote data updated: <b id="updated">—</b></div><div class="pill">Analysis: <b id="analysisStatus">Pending</b></div><div class="pill">Watchlist: <b id="count">0</b></div>
 </div>
-<div class="note"><b>V11:</b> Add/remove SGX stocks without editing the HTML. Your watchlist and theme are saved in this browser. Buy/lock-in values remain placeholders until the dynamic analysis/event layer is connected.</div>
+<div class="note"><b>V13.1:</b> Add/remove SGX stocks without editing the HTML. Watchlist and theme are saved in this browser. Quotes come through your Cloudflare Worker. BUY/WAIT/HOLD analysis, earnings and dividend events remain clearly marked as pending until those backend feeds are connected.</div>
 <div class="section"><h2>My Watchlist</h2><span class="sub">Search, add and organize SGX stocks</span></div>
 <div id="watchlist" class="grid"></div>
-<footer>Monitoring dashboard only. Quote availability depends on the upstream source and market hours. Confirm corporate actions against SGX announcements.</footer>
+<footer>Monitoring dashboard only. Quotes may be delayed and depend on the upstream source and market hours. Confirm prices, earnings and corporate actions against your broker and SGX announcements.</footer>
 </div>
 
 <div id="addModal" class="modal" onclick="if(event.target===this)closeModal('addModal')"><div class="modalbox">
@@ -62,6 +63,19 @@ footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(ma
 </div></div>
 
 
+
+<div id="diagModal" class="modal" onclick="if(event.target===this)closeModal('diagModal')">
+  <div class="modalbox">
+    <div class="modalhead">
+      <h2>🩺 Diagnostics</h2>
+      <button class="btn" onclick="closeModal('diagModal')">✕</button>
+    </div>
+    <div id="diagBody">
+      <div class="empty">Run a refresh to check the quote connection.</div>
+    </div>
+  </div>
+</div>
+
 <div id="guideModal" class="modal" onclick="if(event.target===this)closeModal('guideModal')"><div class="modalbox">
 <div class="modalhead"><h2>❓ How the SGX Buy Radar works</h2><button class="btn" onclick="closeModal('guideModal')">✕</button></div>
 <div style="line-height:1.55;color:var(--muted)">
@@ -73,7 +87,7 @@ footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(ma
 <p><b style="color:var(--text)">6. Analysis:</b> A separate analysis engine should combine price/trend, valuation, earnings, dividends and news to produce BUY / WAIT / HOLD / AVOID, with Buy Range, Lock-in Price, reasons and an “Analysis updated” timestamp.</p>
 <p><b style="color:var(--text)">7. Refresh:</b> Use ↻ Refresh for an immediate quote request. Automatic quote refresh runs every 2 minutes.</p>
 <hr style="border:0;border-top:1px solid var(--border)">
-<p><b style="color:var(--text)">Current V12 status:</b> Watchlist, themes, Cloudflare quote connection, quote timestamp, automatic refresh and missing-data handling are implemented. Multi-provider fallback, event data and the dynamic BUY/WAIT/HOLD engine require backend endpoints to be added to the Cloudflare Worker.</p>
+<p><b style="color:var(--text)">Current V13.1 status:</b> Watchlist, themes, Cloudflare dynamic quote connection, quote timestamp, automatic refresh, diagnostics and missing-data handling are implemented. Multi-provider fallback, event data and the dynamic BUY/WAIT/HOLD engine require additional backend endpoints.</p>
 </div></div></div>
 <script>
 const API_BASE="https://sgstock.lucaschuaweiliat.workers.dev";
@@ -193,49 +207,210 @@ function resetWatchlist(){watchlist=DEFAULT.slice();save();closeModal("manageMod
 function money(n){return Number.isFinite(n)?`S$${n.toFixed(2)}`:"—"}
 function pct(n){return Number.isFinite(n)?`${n>=0?"+":""}${n.toFixed(2)}%`:"—"}
 async function refreshAll(){
-document.getElementById("apiStatus").textContent="Checking…";
-document.getElementById("quoteStatus").textContent="Loading…";
-try{
-const symbols=encodeURIComponent(watchlist.join(","));
-let urls=[API_BASE+"/api/quotes?symbols="+symbols,API_BASE+"/api/quotes"];
-let j=null,lastErr=null;
-for(const u of urls){
-  try{
-    let r=await fetch(u,{cache:"no-store"});
-    if(!r.ok) throw Error("Worker HTTP "+r.status);
-    let x=await r.json();
-    if(!Array.isArray(x.quotes)) throw Error(x.error||"Worker response does not contain a quotes array");
-    j=x; break;
-  }catch(e){lastErr=e}
-}
-if(!j) throw lastErr||Error("No quote response");
-quotes={};j.quotes.forEach(q=>{if(q&&q.symbol)quotes[q.symbol]=q});
-let available=watchlist.filter(s=>quotes[s]&&Number.isFinite(Number(quotes[s].price))).length;
-document.getElementById("apiStatus").textContent="🟢 Connected";
-document.getElementById("quoteStatus").textContent=`${available}/${watchlist.length}`;
-document.getElementById("updated").textContent=j.updated?new Date(j.updated).toLocaleString():"Not supplied";
-document.getElementById("analysisStatus").textContent="⚠️ Analysis feed not connected";
-renderCards(); renderDiagnostics();
-}catch(e){
-document.getElementById("apiStatus").textContent="🔴 Failed";
-document.getElementById("quoteStatus").textContent="Unavailable";
-document.getElementById("updated").textContent=e.message;
-document.getElementById("analysisStatus").textContent="Cannot analyse without quote feed";
-renderCards(); renderDiagnostics(e);
-}
+  const apiStatus = document.getElementById("apiStatus");
+  const quoteStatus = document.getElementById("quoteStatus");
+  const updated = document.getElementById("updated");
+  const analysisStatus = document.getElementById("analysisStatus");
+
+  apiStatus.textContent = "Checking…";
+  quoteStatus.textContent = "Loading…";
+  updated.textContent = "—";
+
+  try {
+    const symbols = encodeURIComponent(watchlist.join(","));
+    const url = `${API_BASE}/api/quotes?symbols=${symbols}`;
+
+    const response = await fetch(url, {
+      method: "GET",
+      cache: "no-store",
+      headers: { "Accept": "application/json" }
+    });
+
+    if (!response.ok) {
+      throw new Error(`Worker HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!data || data.ok === false) {
+      throw new Error(data?.error || "Worker returned an error");
+    }
+
+    if (!Array.isArray(data.quotes)) {
+      throw new Error("Worker response does not contain a quotes array");
+    }
+
+    quotes = {};
+    data.quotes.forEach(q => {
+      if (q && q.symbol) quotes[q.symbol] = q;
+    });
+
+    const available = watchlist.filter(sym => {
+      const q = quotes[sym];
+      return q && Number.isFinite(Number(q.price));
+    }).length;
+
+    apiStatus.textContent = "🟢 Connected";
+    quoteStatus.textContent = `${available}/${watchlist.length}`;
+    updated.textContent = data.updated
+      ? new Date(data.updated).toLocaleString()
+      : "Not supplied";
+
+    analysisStatus.textContent = "⚠️ Analysis feed not connected";
+
+    renderCards();
+    renderDiagnostics();
+  } catch (error) {
+    quotes = {};
+    apiStatus.textContent = "🔴 Failed";
+    quoteStatus.textContent = "Unavailable";
+    updated.textContent = error?.message || String(error);
+    analysisStatus.textContent = "Cannot analyse without quote feed";
+
+    renderCards();
+    renderDiagnostics(error);
+  }
 }
 function renderCards(){
-let el=document.getElementById("watchlist");if(!watchlist.length){el.innerHTML='<div class="empty">No stocks yet. Click ＋ Add Stock.</div>';return}
-el.innerHTML=watchlist.map(s=>{let x=info(s),q=quotes[s]||{},p=Number(q.price),c=Number(q.changePercent),ok=Number.isFinite(p);return `<div class="card"><div class="top"><div><div class="name">${esc(x[0])}</div><div class="ticker">${esc(s)} • ${esc(x[1])}</div></div><span class="signal ${ok?'watch':'nodata'}">${ok?'WATCH':'NO DATA'}</span></div><div class="price">${ok?money(p):'—'} ${Number.isFinite(c)?`<span class="${c>0?'good':c<0?'bad':'neutral'}" style="font-size:14px">${pct(c)}</span>`:''}</div><div class="meta"><div><small>Buy range</small><strong>Analysis pending</strong></div><div><small>Lock-in</small><strong>Analysis pending</strong></div><div><small>Volume</small><strong>${Number.isFinite(Number(q.volume))?Number(q.volume).toLocaleString():'—'}</strong></div><div><small>Day range</small><strong>${Number.isFinite(Number(q.low))?money(Number(q.low)):'—'} – ${Number.isFinite(Number(q.high))?money(Number(q.high)):'—'}</strong></div></div><div class="muted" style="font-size:12px;margin-top:12px">Earnings, dividends and news: dynamic event layer to be connected.</div></div>`}).join("")}
+  const el = document.getElementById("watchlist");
 
-function openDiagnostics(){renderDiagnostics();document.getElementById("diagModal").classList.add("show")}
-function renderDiagnostics(err){
- const rows=watchlist.map(sym=>{
-   const q=quotes[sym], x=info(sym), ok=q&&Number.isFinite(Number(q.price));
-   return `<div class="result"><div><b>${esc(x[0])}</b><small>${esc(sym)} • ${esc(x[1])}</small></div><div class="${ok?'diagok':'diagbad'}">${ok?'✓ Price received':'✕ No usable price'}</div></div>`;
- }).join("");
- document.getElementById("diagBody").innerHTML=(err?`<div class="banner">Error: ${esc(err.message||err)}</div>`:"")+rows+`<div class="banner"><b>Next backend improvement:</b> make /api/quotes accept the <code>symbols</code> query parameter and fetch each requested ticker server-side. The frontend can then support the full watchlist instead of relying on a fixed backend list.</div>`;
+  if (!watchlist.length) {
+    el.innerHTML = '<div class="empty">No stocks yet. Click ＋ Add Stock.</div>';
+    return;
+  }
+
+  el.innerHTML = watchlist.map(sym => {
+    const x = info(sym);
+    const q = quotes[sym] || {};
+    const price = Number(q.price);
+    const change = Number(q.changePct);
+    const previous = Number(q.previousClose);
+    const dayLow = Number(q.dayLow);
+    const dayHigh = Number(q.dayHigh);
+    const volume = Number(q.volume);
+    const ok = Number.isFinite(price);
+
+    const state = q.marketState
+      ? String(q.marketState).replace(/_/g, " ")
+      : "—";
+
+    return `
+      <div class="card">
+        <div class="top">
+          <div>
+            <div class="name">${esc(x[0])}</div>
+            <div class="ticker">${esc(sym)} • ${esc(x[1])}</div>
+          </div>
+          <span class="signal ${ok ? 'watch' : 'nodata'}">
+            ${ok ? 'WATCH' : 'NO DATA'}
+          </span>
+        </div>
+
+        <div class="price">
+          ${ok ? money(price) : '—'}
+          ${Number.isFinite(change)
+            ? `<span class="${change > 0 ? 'good' : change < 0 ? 'bad' : 'neutral'}" style="font-size:14px">${pct(change)}</span>`
+            : ''}
+        </div>
+
+        <div class="meta">
+          <div>
+            <small>Previous close</small>
+            <strong>${Number.isFinite(previous) ? money(previous) : '—'}</strong>
+          </div>
+          <div>
+            <small>Day range</small>
+            <strong>${Number.isFinite(dayLow) && Number.isFinite(dayHigh)
+              ? `${money(dayLow)} – ${money(dayHigh)}`
+              : '—'}</strong>
+          </div>
+          <div>
+            <small>Volume</small>
+            <strong>${Number.isFinite(volume) ? volume.toLocaleString() : '—'}</strong>
+          </div>
+          <div>
+            <small>Market state</small>
+            <strong>${esc(state)}</strong>
+          </div>
+          <div>
+            <small>Buy range</small>
+            <strong>Analysis pending</strong>
+          </div>
+          <div>
+            <small>Lock-in</small>
+            <strong>Analysis pending</strong>
+          </div>
+        </div>
+
+        <div class="muted" style="font-size:12px;margin-top:12px">
+          ${ok
+            ? `Quote received${q.marketTime ? ` • ${new Date(q.marketTime).toLocaleString()}` : ''}.`
+            : `⚠ Data unavailable${q.error ? ` • ${esc(q.error)}` : ''}.`}
+          Earnings, dividends and news: dynamic event layer to be connected.
+        </div>
+      </div>
+    `;
+  }).join("");
 }
+function openDiagnostics(){
+  renderDiagnostics();
+  document.getElementById("diagModal").classList.add("show");
+}
+
+function renderDiagnostics(err){
+  const body = document.getElementById("diagBody");
+
+  if (!body) {
+    console.warn("Diagnostics panel is missing from the page.");
+    return;
+  }
+
+  const rows = watchlist.map(sym => {
+    const q = quotes[sym];
+    const x = info(sym);
+    const ok = q && Number.isFinite(Number(q.price));
+
+    return `
+      <div class="result">
+        <div>
+          <b>${esc(x[0])}</b>
+          <small>${esc(sym)} • ${esc(x[1])}</small>
+        </div>
+        <div class="${ok ? 'diagok' : 'diagbad'}">
+          ${ok ? `✓ ${money(Number(q.price))}` : '✕ No usable price'}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const received = watchlist.filter(sym => {
+    const q = quotes[sym];
+    return q && Number.isFinite(Number(q.price));
+  }).length;
+
+  const errorBanner = err
+    ? `<div class="banner"><b>API error:</b> ${esc(err.message || err)}</div>`
+    : "";
+
+  body.innerHTML = `
+    ${errorBanner}
+    <div class="banner">
+      <b>Endpoint:</b>
+      <code>${esc(API_BASE)}/api/quotes?symbols=…</code><br>
+      <b>Coverage:</b> ${received}/${watchlist.length}<br>
+      <b>Last check:</b> ${new Date().toLocaleString()}
+    </div>
+    ${rows || '<div class="empty">Watchlist is empty.</div>'}
+    <div class="banner">
+      <b>What the status means:</b>
+      Connected means the Worker returned a valid JSON quote response.
+      A stock can still show “No usable price” if the upstream provider did not return a price for that ticker.
+      Quote timestamps are not the same thing as an updated BUY/WAIT analysis timestamp.
+    </div>
+  `;
+}
+
+
 loadTheme();save();renderCards();refreshAll();setInterval(refreshAll,120000);
 </script>
 </body>
