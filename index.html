@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17324d">
+<title>SGX Buy Radar V7</title>
+<style>
+:root{--bg:#f3f6f9;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e7ec;--a:#176b9c;--green:#087f5b;--gbg:#e7f7f0;--yellow:#996c00;--ybg:#fff5d6;--red:#b42318;--rbg:#ffebe9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}header{background:linear-gradient(135deg,var(--a),#17324d);color:#fff;padding:24px 16px}.wrap{max-width:1550px;margin:auto;padding:0 14px}h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#e8f3fa}.bar{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:14px 0}.tools{display:flex;gap:8px;flex-wrap:wrap}button,input,select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}button{cursor:pointer}.primary{background:var(--a);color:#fff;border-color:var(--a)}.grid{display:grid;gap:12px}.metrics{grid-template-columns:repeat(5,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 4px 18px #1018280b}.label{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}.metric{font-size:22px;font-weight:800;margin-top:4px}.section{margin:18px 0}.section h2{font-size:18px;margin:0 0 10px}.notice{border:1px solid #cfe5f3;background:#eef6fb;border-radius:10px;padding:11px;line-height:1.5;font-size:12px}.ok{background:var(--gbg);border-color:#b8e7d4}.warn{background:var(--ybg);border-color:#ead38c}.badbox{background:var(--rbg);border-color:#f2b8b3}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#fff}table{border-collapse:collapse;width:100%;min-width:1450px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:11px;color:var(--muted);background:#fafbfc;position:sticky;top:0}td{font-size:12px}.sub{font-size:10px;color:var(--muted)}.price{font-size:14px;font-weight:800}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.badge{display:inline-block;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800}.buy{background:var(--gbg);color:var(--green)}.watch{background:var(--ybg);color:var(--yellow)}.avoid{background:var(--rbg);color:var(--red)}.chart{height:480px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.chart svg{width:100%;height:100%}.chartbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:9px}.events{display:grid;gap:8px}.event{display:grid;grid-template-columns:120px 1fr 1fr;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;font-size:12px}.themes{display:flex;gap:9px}.swatch{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px #cbd2dc;cursor:pointer}footer{color:var(--muted);font-size:11px;line-height:1.55;padding:20px 0 40px}@media(max-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}.chart{height:390px}.event{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>📊 SGX Buy Radar V7</h1><p>Near-live SGX monitor • native charts • buy ranges • dividends • earnings</p></div></header>
+<main class="wrap">
+<div class="bar"><div class="tools"><input id="q" placeholder="Search stock / ticker" oninput="render()"><select id="filter" onchange="render()"><option>ALL</option><option>BUY</option><option>WATCH</option><option>AVOID</option></select></div><div class="tools"><button class="primary" onclick="refresh()">↻ Refresh</button><button onclick="settings()">⚙ Data source</button></div></div>
+<div id="status" class="notice warn">🟡 Trying the free delayed/near-live source…</div>
+<div id="settings" class="card section" style="display:none">
+<h2>Data source</h2>
+<p>This V7 does <b>not</b> require TradingView or a Twelve Data key. It uses a public quote proxy for Yahoo Finance where the browser permits it. Yahoo Finance publishes SGX symbols with the <code>.SI</code> suffix; SGX quotes can be delayed, so this dashboard always shows the source timestamp. urlYahoo Finance Singaporehttps://sg.finance.yahoo.com/</p>
+<p><b>Important:</b> this is a testing build. If the public proxy is unavailable or Yahoo blocks the request, the dashboard will say so instead of showing fake live prices. For a reliable permanent app, the next step is a small server-side proxy with a licensed data feed.</p>
+</div>
+
+<div class="grid metrics">
+<div class="card"><div class="label">BUY</div><div class="metric" id="buyN">-</div></div>
+<div class="card"><div class="label">WATCH</div><div class="metric" id="watchN">-</div></div>
+<div class="card"><div class="label">DON'T CHASE</div><div class="metric" id="avoidN">-</div></div>
+<div class="card"><div class="label">Closest lock-in</div><div class="metric" style="font-size:17px" id="closest">-</div></div>
+<div class="card"><div class="label">Last update</div><div class="metric" style="font-size:14px" id="last">-</div></div>
+</div>
+
+<section class="section"><h2>📈 Intraday trend</h2><div class="card">
+<div class="chartbar"><select id="symbol" onchange="loadChart()"></select><span id="chartStatus" class="sub">Select a stock</span></div>
+<div id="chart" class="chart"><div style="padding:30px;color:#667085">Loading…</div></div>
+</div></section>
+
+<section class="section"><h2>⭐ Buy radar</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Stock</th><th>Price</th><th>Today</th><th>Buy range</th><th>⭐ Lock-in</th><th>Strong buy</th><th>Distance</th><th>Dividend</th><th>Ex-date</th><th>Earnings</th><th>Trend</th><th>Signal</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="section"><h2>📅 Events</h2><div id="events" class="events"></div></section>
+<section class="section"><h2>🧭 How to use</h2><div class="card" style="line-height:1.6"><b>BUY</b> = current price is inside the preferred range. <b>WATCH</b> = wait for a better entry. <b>DON'T CHASE</b> = price is above the preferred range. <b>STRONG BUY</b> = price has reached the stronger target. These are your dashboard rules, not guarantees. Reassess after earnings, dividends and material news.</div></section>
+<section class="section"><h2>🎨 Theme</h2><div class="card"><div class="themes"><span class="swatch" style="background:#176b9c" onclick="theme('#176b9c','#f3f6f9')"></span><span class="swatch" style="background:#087f5b" onclick="theme('#087f5b','#f2f8f5')"></span><span class="swatch" style="background:#172033" onclick="theme('#172033','#eef1f6')"></span><span class="swatch" style="background:#7541c8" onclick="theme('#7541c8','#f6f4fa')"></span></div></div></section>
+
+<footer>
+<b>Why this version is different:</b> it does not pretend that a hard-coded number is live. Yahoo Finance's SGX pages explicitly identify SGX quotes and can indicate when the quote is delayed; Yahoo's help also explains that quote pages can show whether data is real-time or delayed. citeturn0search7turn0search11
+<br><br>
+For a production app, use a licensed feed/server-side proxy. SGX is the authoritative exchange and its real-time data is a licensed service. citeturn0news36
+</footer>
+</main>
+
+<script>
+const stocks=[
+{name:"UOB",t:"U11",y:"U11.SI",price:null,chg:null,min:40.60,max:41.30,lock:41,strong:40.60,div:"$0.88",ex:"17 Aug 2026",earn:"6 Aug 2026",trend:"Lagging peers",rank:1},
+{name:"Singtel",t:"Z74",y:"Z74.SI",price:null,chg:null,min:4.15,max:4.30,lock:4.25,strong:4.15,div:"TBC",ex:"TBC",earn:"12 Aug 2026",trend:"Positive",rank:2},
+{name:"CICT",t:"C38U",y:"C38U.SI",price:null,chg:null,min:2.35,max:2.42,lock:2.40,strong:2.30,div:"$0.0204",ex:"19 Aug 2026",earn:"12 Aug 2026",trend:"DPU +7.1%",rank:3},
+{name:"Sembcorp",t:"U96",y:"U96.SI",price:null,chg:null,min:5.30,max:5.55,lock:5.50,strong:5.30,div:"$0.11",ex:"21 Aug 2026",earn:"13 Aug 2026",trend:"Profit pressure",rank:4},
+{name:"ST Engineering",t:"S63",y:"S63.SI",price:null,chg:null,min:10.20,max:10.45,lock:10.30,strong:10,div:"$0.05",ex:"21 Aug 2026",earn:"13 Aug 2026",trend:"Positive",rank:5},
+{name:"OCBC",t:"O39",y:"O39.SI",price:null,chg:null,min:30.70,max:31.20,lock:30.90,strong:30.50,div:"$0.47",ex:"17 Aug 2026",earn:"5 Aug 2026",trend:"Strong",rank:6},
+{name:"DBS",t:"D05",y:"D05.SI",price:null,chg:null,min:72,max:74,lock:73,strong:71.50,div:"$0.81",ex:"14 Aug 2026",earn:"6 Aug 2026",trend:"Strong / high",rank:7},
+{name:"DFI Retail",t:"D01",y:"D01.SI",price:null,chg:null,min:3.50,max:3.70,lock:3.60,strong:3.50,div:"US$0.062",ex:"20 Aug 2026",earn:"30 Jul 2026",trend:"Turnaround",rank:8},
+{name:"Genting Singapore",t:"G13",y:"G13.SI",price:null,chg:null,min:.58,max:.62,lock:.60,strong:.58,div:"$0.02",ex:"27 Aug 2026",earn:"13 Aug 2026",trend:"Speculative",rank:9}
+];
+
+function money(v){return v==null?"—":(v<1?Number(v).toFixed(3):Number(v).toFixed(2))}
+function signal(s){if(s.price==null)return["NO DATA","watch"];if(s.price<=s.strong)return["STRONG BUY","buy"];if(s.price>=s.min&&s.price<=s.max)return["BUY","buy"];if(s.price<s.min)return["WATCH","watch"];return["DON'T CHASE","avoid"]}
+function render(){
+let q=document.getElementById("q").value.toLowerCase(),f=document.getElementById("filter").value,b="",counts={buy:0,watch:0,avoid:0},near=null;
+stocks.forEach(s=>{let [lab,cl]=signal(s),cat=cl==="buy"?"BUY":cl==="watch"?"WATCH":"AVOID";counts[cl]++;if(s.price!=null&&(!near||Math.abs(s.price-s.lock)<Math.abs(near.price-near.lock)))near=s;if(q&&!(`${s.name} ${s.t}`.toLowerCase().includes(q)))return;if(f!=="ALL"&&f!==cat)return;let d=s.price==null?null:(s.price-s.lock)/s.lock*100;
+b+=`<tr><td>${s.rank}</td><td><b>${s.name}</b><div class="sub">${s.t}</div></td><td class="price">$${money(s.price)}</td><td class="${s.chg>=0?'good':'bad'}">${s.chg==null?'—':(s.chg>=0?'+':'')+Number(s.chg).toFixed(2)+'%'}</td><td>$${money(s.min)}–$${money(s.max)}</td><td><b>$${money(s.lock)}</b></td><td>$${money(s.strong)}</td><td class="${d!=null&&d<=0?'good':'bad'}">${d==null?'—':(d>=0?'+':'')+d.toFixed(1)+'%'}</td><td>${s.div}</td><td>${s.ex}</td><td>${s.earn}</td><td>${s.trend}</td><td><span class="badge ${cl}">${lab}</span></td></tr>`});
+document.getElementById("rows").innerHTML=b;document.getElementById("buyN").textContent=counts.buy;document.getElementById("watchN").textContent=counts.watch;document.getElementById("avoidN").textContent=counts.avoid;document.getElementById("closest").textContent=near?near.name+" $"+money(near.price):"—";events()
+}
+function events(){let a=[];stocks.forEach(s=>{if(s.ex!=="TBC")a.push([s.ex,s.name,"Ex-dividend",s.div]);a.push([s.earn,s.name,"Earnings",s.trend])});document.getElementById("events").innerHTML=a.map(x=>`<div class="event"><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]} — ${x[3]}</span></div>`).join("")}
+
+async function yahoo(symbol){
+const endpoints=[
+`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1m&range=1d`,
+`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=5m&range=1d`
+];
+for(const url of endpoints){try{let r=await fetch(url);if(!r.ok)continue;let j=await r.json(),x=j.chart.result&&j.chart.result[0];if(x)return x}catch(e){}}
+return null
+}
+async function viaProxy(symbol){
+const base="https://api.allorigins.win/raw?url="+encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?interval=5m&range=1d`);
+try{let r=await fetch(base);if(!r.ok)return null;let j=await r.json();return j.chart.result&&j.chart.result[0]}catch(e){return null}
+}
+function applyData(s,x){
+if(!x||!x.meta)return false;let m=x.meta;
+if(m.regularMarketPrice!=null)s.price=Number(m.regularMarketPrice);else if(x.indicators?.quote?.[0]?.close?.length){let c=x.indicators.quote[0].close.filter(v=>v!=null);if(c.length)s.price=Number(c[c.length-1])}
+if(m.regularMarketChangePercent!=null)s.chg=Number(m.regularMarketChangePercent);
+else if(m.previousClose&&s.price!=null)s.chg=(s.price-m.previousClose)/m.previousClose*100;
+return s.price!=null
+}
+async function refresh(){
+document.getElementById("status").className="notice warn";document.getElementById("status").textContent="⏳ Updating quotes…";let ok=0;
+for(const s of stocks){let x=await yahoo(s.y);if(!x)x=await viaProxy(s.y);if(applyData(s,x)){ok++;s.chart=x}else{s.chart=null}}
+render();document.getElementById("last").textContent=new Date().toLocaleTimeString();
+document.getElementById("status").className="notice "+(ok===9?"ok":ok?"warn":"badbox");document.getElementById("status").textContent=ok?`🟢 Quote data received for ${ok}/9 stocks. Source: Yahoo Finance / fallback proxy. The quote may be delayed.`:"🔴 0/9 quotes received. Your browser or network is blocking the data source. Use the fallback note below; the HTML itself is working.";
+loadChart()
+}
+function loadChart(){
+const s=stocks.find(x=>x.t===document.getElementById("symbol").value)||stocks[0],x=s.chart;
+if(!x){document.getElementById("chartStatus").textContent="No intraday data";document.getElementById("chart").innerHTML='<div style="padding:30px;color:#667085">No chart data returned for this stock.</div>';return}
+let q=x.indicators?.quote?.[0],p=[];for(let i=0;i<(x.timestamp||[]).length;i++){let v=q.close[i];if(v!=null)p.push({t:x.timestamp[i],v:Number(v)})}
+if(p.length<2){document.getElementById("chart").innerHTML='<div style="padding:30px;color:#667085">Insufficient intraday data.</div>';return}
+let w=1100,h=440,pad=55,lo=Math.min(...p.map(a=>a.v)),hi=Math.max(...p.map(a=>a.v)),rv=hi-lo||1,path=p.map((a,i)=>`${pad+i*(w-2*pad)/(p.length-1)},${h-pad-(a.v-lo)/rv*(h-2*pad)}`).join(" "),ly=h-pad-(s.lock-lo)/rv*(h-2*pad);
+document.getElementById("chartStatus").textContent=`${p.length} intraday points • ${new Date(p[p.length-1].t*1000).toLocaleTimeString()}`;
+document.getElementById("chart").innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect width="100%" height="100%" fill="#fff"/><g stroke="#e4e7ec">${[0,1,2,3,4].map(i=>`<line x1="${pad}" x2="${w-pad}" y1="${pad+i*(h-2*pad)/4}" y2="${pad+i*(h-2*pad)/4}"/>`).join("")}</g><line x1="${pad}" x2="${w-pad}" y1="${ly}" y2="${ly}" stroke="#087f5b" stroke-dasharray="7 6"/><text x="${pad+8}" y="${Math.max(18,ly-6)}" fill="#087f5b" font-size="14">Lock-in $${money(s.lock)}</text><polyline points="${path}" fill="none" stroke="#176b9c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="${pad}" y="28" fill="#172033" font-size="20" font-weight="700">${s.name} (${s.t})</text><text x="${w-pad-150}" y="28" fill="#172033" font-size="18" font-weight="700">$${money(s.price)}</text></svg>`
+}
+function settings(){let e=document.getElementById("settings");e.style.display=e.style.display==="none"?"block":"none"}
+function theme(a,b){document.documentElement.style.setProperty("--a",a);document.documentElement.style.setProperty("--bg",b);localStorage.setItem("theme",JSON.stringify({a,b}))}
+try{let t=JSON.parse(localStorage.getItem("theme"));if(t)theme(t.a,t.b)}catch(e){}
+document.getElementById("symbol").innerHTML=stocks.map(s=>`<option value="${s.t}">${s.name} (${s.t})</option>`).join("");
+render();refresh();setInterval(refresh,60000);
+</script>
+</body>
+</html>
