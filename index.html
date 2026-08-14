@@ -11,7 +11,7 @@ header{background:linear-gradient(135deg,#0d4e80,#142b44);color:#fff;padding:23p
 </style></head>
 <body><header><div class="wrap"><h1>📊 SGX Buy Radar V10</h1><div class="heroSub">Server-side quotes • dynamic events • analysis engine • long-term buy discipline</div></div></header>
 <main class="wrap">
-<div class="bar"><input id="q" placeholder="Search stock/ticker" oninput="render()"><select id="f" onchange="render()"><option>ALL</option><option>BUY</option><option>WATCH</option><option>DON'T CHASE</option></select><button class="btn primary" onclick="load()">↻ Refresh</button></div>
+<div class="bar"><input id="q" placeholder="Search stock/ticker" oninput="render()"><select id="f" onchange="render()"><option>ALL</option><option>BUY</option><option>WATCH</option><option>DON'T CHASE</option></select><button class="btn primary" onclick="load()">↻ Refresh</button><button class="btn" onclick="diagnose()">🔧 Test API</button></div>
 <div id="status" class="notice warn">Connecting…</div>
 <div class="cards"><div class="card"><div class="label">BUY / STRONG BUY</div><div class="metric" id="bn">—</div></div><div class="card"><div class="label">WATCH</div><div class="metric" id="wn">—</div></div><div class="card"><div class="label">DON'T CHASE</div><div class="metric" id="an">—</div></div><div class="card"><div class="label">Best current entry</div><div class="metric" id="best">—</div></div><div class="card"><div class="label">Data updated</div><div class="metric" id="updated">—</div></div></div>
 
@@ -27,7 +27,7 @@ For a genuinely adaptive system, the next layer should recalculate targets from 
 <footer class="sub" style="padding:20px 0 40px">Yahoo SGX quotes are delayed. This is a monitoring/decision-support dashboard, not an execution system. Do not put private API keys in public HTML.</footer>
 </main>
 <script>
-const API_BASE="https://sgstock.lucaschuaweiliat.workers.dev/"; // <-- CHANGE THIS
+const API_BASE="https://sgstock.lucaschuaweiliat.workers.dev";
 const S=[
 {name:"UOB",t:"U11",y:"U11.SI",min:40.60,max:41.30,lock:41.00,strong:40.60,rank:1},
 {name:"Singtel",t:"Z74",y:"Z74.SI",min:4.15,max:4.30,lock:4.25,strong:4.15,rank:2},
@@ -52,11 +52,30 @@ function render(){
  document.getElementById("rows").innerHTML=out||'<tr><td colspan="11">No matches.</td></tr>';document.getElementById("bn").textContent=b;document.getElementById("wn").textContent=w;document.getElementById("an").textContent=a;document.getElementById("best").textContent=best?best.name:"—";
 }
 async function load(){
- const st=document.getElementById("status");st.className="notice warn";st.textContent="⏳ Requesting server-side quote data…";
- try{let r=await fetch(API_BASE+"/api/quotes",{cache:"no-store"});if(!r.ok)throw Error("API "+r.status);let j=await r.json();j.quotes.forEach(x=>{let s=S.find(z=>z.y===x.symbol);if(s){Object.assign(s,x);s.chart=x.points||[]}});document.getElementById("updated").textContent=new Date(j.updated).toLocaleTimeString();let ok=j.quotes.filter(x=>x.price!=null).length;
- st.className=ok===9?"notice ok":"notice warn";st.textContent=`${ok}/9 quotes received • ${j.source} • server-side`;
- await loadEvents();render();draw();
- }catch(e){st.className="notice bad";st.textContent="API connection failed: "+e.message+" • Check API_BASE and Worker deployment."}
+ const st=document.getElementById("status");st.className="notice warn";st.textContent="⏳ Connecting to your Cloudflare Worker…";
+ try{
+   const r=await fetch(API_BASE+"/api/quotes?ts="+Date.now(),{cache:"no-store"});
+   const raw=await r.text();
+   let j; try{j=JSON.parse(raw)}catch(e){throw Error("Worker returned non-JSON data: "+raw.slice(0,160))}
+   if(!r.ok) throw Error(j.error||("HTTP "+r.status));
+   if(!j || !Array.isArray(j.quotes)) throw Error("Worker responded, but 'quotes' is not an array. Keys returned: "+Object.keys(j||{}).join(", "));
+   j.quotes.forEach(x=>{const s=S.find(z=>z.y===x.symbol || z.t===x.symbol?.replace(".SI",""));if(s){Object.assign(s,x);s.chart=Array.isArray(x.points)?x.points:[]}});
+   const ok=j.quotes.filter(x=>x && x.price!=null).length;
+   const failed=j.quotes.filter(x=>!x || x.price==null).map(x=>x?.name||x?.symbol||"unknown");
+   document.getElementById("updated").textContent=j.updated?new Date(j.updated).toLocaleTimeString():"—";
+   st.className=ok===9?"notice ok":(ok>0?"notice warn":"notice bad");
+   st.innerHTML=`<b>${ok}/9 quotes received</b> • ${j.source||"Cloudflare Worker"} • server-side`+(failed.length?`<br><span class="sub">No price returned: ${failed.join(", ")}</span>`:"");
+   await loadEvents();render();draw();
+ }catch(e){st.className="notice bad";st.innerHTML=`<b>Worker connection/data error</b><br>${String(e.message).replaceAll("<","&lt;")}<br><span class="sub">Worker: ${API_BASE} • Try the 🔧 Test API button.</span>`;}
+}
+async function diagnose(){
+ const st=document.getElementById("status");st.className="notice warn";st.textContent="Testing Cloudflare Worker…";
+ try{
+  const h=await fetch(API_BASE+"/api/health?ts="+Date.now(),{cache:"no-store"}); if(!h.ok) throw Error("/api/health HTTP "+h.status);
+  const q=await fetch(API_BASE+"/api/quotes?ts="+Date.now(),{cache:"no-store"}); const raw=await q.text(); let j;try{j=JSON.parse(raw)}catch(e){throw Error("/api/quotes is not JSON")};
+  if(!Array.isArray(j.quotes)) throw Error("/api/quotes has no quotes array. Keys: "+Object.keys(j).join(", "));
+  const ok=j.quotes.filter(x=>x?.price!=null).length; st.className=ok===9?"notice ok":"notice warn"; st.innerHTML=`<b>Cloudflare Worker: OK</b> • /api/quotes: ${ok}/9 prices returned • API connection is working.`;
+ }catch(e){st.className="notice bad";st.textContent="API diagnostic failed: "+e.message;}
 }
 async function loadEvents(){
  // V10 deliberately keeps event ingestion separate from quote ingestion.
