@@ -1,226 +1,320 @@
 <!doctype html>
+<!-- SGX Buy Radar V14.1 — frontend matched to dynamic Cloudflare Worker -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1118">
-<title>SGX Buy Radar V14</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGX Buy Radar V14.1</title>
 <style>
-:root{--bg:#0b1118;--card:#121a24;--card2:#182231;--text:#eef4fb;--muted:#91a0b2;--border:#283548;--accent:#62a8ff;--good:#43d17a;--bad:#ff6b6b;--warn:#ffc857;--shadow:0 12px 30px rgba(0,0,0,.25)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit}.wrap{max-width:1200px;margin:auto;padding:20px}
+:root{--bg:#0b1220;--card:#111c2e;--card2:#17243a;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;--border:#26364f}
+[data-theme=bloomberg]{--bg:#050505;--card:#101010;--card2:#181818;--text:#f5f5f5;--muted:#aaa;--primary:#f59e0b;--good:#00d084;--warn:#ffd166;--bad:#ff4d4d;--border:#303030}
+[data-theme=ocean]{--bg:#f1f7fc;--card:#fff;--card2:#e8f2f8;--text:#172033;--muted:#607086;--primary:#087ea4;--good:#087f5b;--warn:#b7791f;--bad:#c53030;--border:#d5e2ec}
+[data-theme=emerald]{--bg:#f4f8f5;--card:#fff;--card2:#e9f3ec;--text:#17201b;--muted:#64756b;--primary:#16855b;--good:#087f5b;--warn:#b7791f;--bad:#c53030;--border:#d5e2df}
+[data-theme=purple]{--bg:#f6f5fa;--card:#fff;--card2:#eeebf7;--text:#202124;--muted:#6b7280;--primary:#7048e8;--good:#087f5b;--warn:#b7791f;--bad:#c53030;--border:#ded9ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1450px;margin:auto;padding:22px}
 header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
-h1{margin:0;font-size:28px}h2{margin:0 0 10px}.sub{color:var(--muted);margin-top:5px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer}.btn.primary{background:var(--accent);color:#06101c;border-color:transparent;font-weight:700}
-.statusbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
-.status{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px}.status small{display:block;color:var(--muted)}.status b{display:block;margin-top:3px}
-.notice{background:var(--card);border:1px solid var(--border);padding:12px;border-radius:14px;color:var(--muted);margin-bottom:15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
-.top{display:flex;justify-content:space-between;gap:10px}.name{font-size:19px;font-weight:750}.ticker{font-size:12px;color:var(--muted)}
-.price{font-size:28px;font-weight:800;margin:12px 0 2px}.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}.neutral{color:var(--muted)}
-.signal{font-size:11px;padding:5px 8px;border-radius:999px;font-weight:800;height:max-content}.signal.buy{background:rgba(67,209,122,.14);color:var(--good)}.signal.wait{background:rgba(255,200,87,.14);color:var(--warn)}.signal.avoid{background:rgba(255,107,107,.14);color:var(--bad)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.metric{background:var(--card2);padding:9px;border-radius:10px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;margin-top:3px;font-size:13px}
-.events{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.event{border:1px solid var(--border);background:var(--card2);border-radius:11px;padding:8px 9px;min-width:115px;cursor:pointer}.event small{display:block;color:var(--muted);font-size:10px}.event b{font-size:12px}
-.chart{width:100%;height:130px;background:var(--card2);border-radius:12px;margin-top:12px}.chart canvas{width:100%;height:100%}
-.analysis{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}.row{display:flex;justify-content:space-between;gap:12px;margin:6px 0}.row span:first-child{color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;padding:20px;overflow:auto}.modal.show{display:flex;align-items:center;justify-content:center}.modalbox{max-width:760px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px}.modalhead{display:flex;justify-content:space-between;align-items:center}.result{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid var(--border)}.result small{display:block;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:30px}.goodtxt{color:var(--good);font-weight:700}.badtxt{color:var(--bad);font-weight:700}.warntxt{color:var(--warn);font-weight:700}
-input,select{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:10px;width:100%}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form .full{grid-column:1/-1}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.statusbar{grid-template-columns:repeat(2,1fr)}header{flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr)}}
+h1{margin:0;font-size:28px}.sub,.muted{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:9px 12px}.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.status{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.pill{padding:7px 10px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:13px;color:var(--muted)}.pill b{color:var(--text)}
+.note{background:var(--card2);border-radius:12px;padding:12px;color:var(--muted);font-size:13px}.section{margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}.section h2{font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.top{display:flex;justify-content:space-between;gap:12px}.name{font-weight:750;font-size:17px}.ticker{font-size:12px;color:var(--muted);margin-top:3px}.price{font-size:27px;font-weight:800;margin-top:12px}
+.good{color:var(--good)}.bad{color:var(--bad)}.neutral{color:var(--muted)}.signal{padding:6px 9px;border-radius:8px;font-weight:700;font-size:12px;height:max-content}.watch{background:rgba(245,158,11,.14);color:var(--warn)}.nodata{background:rgba(239,68,68,.14);color:var(--bad)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.meta div{background:var(--card2);padding:9px;border-radius:10px}.meta small{display:block;color:var(--muted);font-size:11px}.meta strong{display:block;margin-top:2px}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px}.diagok{color:var(--good);font-weight:700}.diagbad{color:var(--bad);font-weight:700}.banner{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px;margin:10px 0;color:var(--muted);line-height:1.45}.banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}
+.search{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin:14px 0}.result{display:flex;justify-content:space-between;align-items:center;padding:11px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card2)}.result small{display:block;color:var(--muted);margin-top:3px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tag{padding:5px 8px;border-radius:999px;border:1px solid var(--border);font-size:12px;background:var(--card);color:var(--text)}
+footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:700px){header{display:block}.actions{justify-content:flex-start;margin-top:12px}.wrap{padding:14px}.grid{grid-template-columns:1fr}}
+
+/* V14.1 */
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;margin:18px 0}
+.hero-card,.market-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.hero-card h2,.market-card h2{margin:0 0 6px;font-size:17px}.hero-big{font-size:34px;font-weight:850;letter-spacing:-.02em}.hero-sub{color:var(--muted);font-size:12px}
+.event-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.event-chip{border:1px solid var(--border);background:var(--card2);border-radius:11px;padding:8px 10px;min-width:130px}.event-chip small{display:block;color:var(--muted);font-size:10px}.event-chip b{display:block;margin-top:2px;font-size:12px}
+.card-headline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.decision{font-size:12px;font-weight:850;padding:7px 10px;border-radius:999px;white-space:nowrap}.decision.buy{background:rgba(34,197,94,.14);color:var(--good)}.decision.wait{background:rgba(245,158,11,.14);color:var(--warn)}.decision.hold{background:rgba(59,130,246,.14);color:var(--primary)}
+.quote-line{display:flex;align-items:baseline;gap:9px;margin:10px 0 2px}.quote-price{font-size:31px;font-weight:850}.quote-time{font-size:11px;color:var(--muted)}
+.signal-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.signal-box{background:var(--card2);padding:9px;border-radius:10px}.signal-box small{display:block;color:var(--muted);font-size:10px}.signal-box b{display:block;margin-top:2px;font-size:13px}
+.event-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.event-btn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:10px;padding:9px;text-align:left;cursor:pointer}.event-btn small{display:block;color:var(--muted);font-size:10px}.event-btn b{display:block;margin-top:3px;font-size:12px}
+.entry-panel{margin-top:12px;padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--card2)}.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.entry-grid div{padding:5px 0}.entry-grid small{display:block;color:var(--muted);font-size:10px}.entry-grid b{display:block;margin-top:2px}
+.chart-wrap{margin-top:12px;background:var(--card2);border-radius:12px;padding:7px}.chart-wrap canvas{width:100%;height:150px;display:block}.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:4px 3px 0}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--primary)}.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}
+.updated-note{font-size:10px;color:var(--muted);margin-top:9px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.signal-row,.event-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.signal-row,.event-grid,.entry-grid{grid-template-columns:1fr 1fr}.quote-price{font-size:27px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div><h1>📡 SGX Buy Radar <span style="color:var(--accent)">V14</span></h1><div class="sub">Quotes + events + transparent trend / entry model</div></div>
-  <div class="actions">
-    <button class="btn primary" onclick="refresh()">↻ Refresh</button>
-    <button class="btn" onclick="openModal('addModal')">＋ Add Stock</button>
-    <button class="btn" onclick="openDiagnostics()">🩺 Diagnostics</button>
-    <button class="btn" onclick="openModal('settingsModal')">⚙ Settings</button>
-  </div>
+<div><h1>📈 SGX Buy Radar <span style="color:var(--primary)">V14.1</span></h1><div class="sub">SGX watchlist • quotes • events • trend & entry decision support</div></div>
+<div class="actions">
+<button class="btn primary" onclick="openAdd()">＋ Add Stock</button>
+<button class="btn" onclick="openManage()">⚙ Manage</button><button class="btn" onclick="openGuide()">❓ How it works</button><button class="btn" onclick="openDiagnostics()">🩺 Diagnostics</button>
+<select class="btn" id="theme" onchange="setTheme(this.value)"><option value="midnight">🌌 Midnight</option><option value="bloomberg">🟠 Bloomberg</option><option value="ocean">🌊 Ocean</option><option value="emerald">🟢 Emerald</option><option value="purple">🟣 Purple</option></select>
+<button class="btn" onclick="refreshAll()">↻ Refresh</button>
+</div>
 </header>
-
-<div class="statusbar">
-  <div class="status"><small>API</small><b id="apiStatus">Checking…</b></div>
-  <div class="status"><small>Quotes</small><b id="quoteStatus">—</b></div>
-  <div class="status"><small>Quote updated</small><b id="quoteUpdated">—</b></div>
-  <div class="status"><small>Analysis updated</small><b id="analysisUpdated">—</b></div>
+<div class="status">
+<div class="pill">API: <b id="apiStatus">Checking…</b></div><div class="pill">Quotes: <b id="quoteStatus">—</b></div><div class="pill">Quote data updated: <b id="updated">—</b></div><div class="pill">Analysis: <b id="analysisStatus">Pending</b></div><div class="pill">Watchlist: <b id="count">0</b></div>
 </div>
+<div class="note"><b>V14.1:</b> Quotes come through your Cloudflare Worker. Trend, RSI, moving averages and the entry zone are calculated from the returned price history. Event buttons are always visible; an event is only displayed when a backend feed actually returns it. Quote time and analysis time are shown separately.</div>
 
-<div class="notice">
-  <b>How V14 works:</b> price data comes from your Cloudflare Worker. Trend, RSI, moving averages and the suggested entry zone are calculated from the returned price history. Earnings/dividend dates are requested separately and are labelled with their source. This is a decision-support model, not a guarantee or financial advice.
+<div class="hero-grid">
+  <div class="hero-card">
+    <h2>Decision dashboard</h2>
+    <div class="hero-big" id="marketHeadline">Waiting for market data…</div>
+    <div class="hero-sub" id="marketSub">The dashboard will never invent a price or corporate-event date.</div>
+    <div class="event-strip">
+      <div class="event-chip"><small>📅 NEXT EARNINGS</small><b id="nextEarnings">Unavailable</b></div>
+      <div class="event-chip"><small>💰 NEXT EX-DIVIDEND</small><b id="nextDividend">Unavailable</b></div>
+      <div class="event-chip"><small>📈 WATCHLIST TREND</small><b id="watchTrend">—</b></div>
+    </div>
+  </div>
+  <div class="market-card">
+    <h2>What to look at</h2>
+    <div class="reason">① Price vs preferred entry zone</div>
+    <div class="reason">② Trend + RSI + moving averages</div>
+    <div class="reason">③ Upcoming dividend / earnings risk</div>
+    <div class="reason">④ Quote timestamp vs analysis timestamp</div>
+  </div>
 </div>
-
+<div class="section"><h2>My Watchlist</h2><span class="sub">Search, add and organize SGX stocks</span></div>
 <div id="watchlist" class="grid"></div>
-<footer>Quote data may be delayed. Corporate events should be cross-checked with SGX/company announcements. V14 separates <b>Quote updated</b> from <b>Analysis updated</b>.</footer>
+<footer>Monitoring dashboard only. Quotes may be delayed and depend on the upstream source and market hours. Confirm prices, earnings and corporate actions against your broker and SGX announcements.</footer>
 </div>
 
 <div id="addModal" class="modal" onclick="if(event.target===this)closeModal('addModal')"><div class="modalbox">
 <div class="modalhead"><h2>＋ Add SGX Stock</h2><button class="btn" onclick="closeModal('addModal')">✕</button></div>
-<div class="form">
-<div><label>Name</label><input id="newName" placeholder="e.g. CapitaLand"></div>
-<div><label>Yahoo symbol</label><input id="newSymbol" placeholder="e.g. C09.SI"></div>
-<div class="full"><button class="btn primary" onclick="addStock()">Add to watchlist</button></div>
-</div></div></div>
-
-<div id="settingsModal" class="modal" onclick="if(event.target===this)closeModal('settingsModal')"><div class="modalbox">
-<div class="modalhead"><h2>⚙ Settings</h2><button class="btn" onclick="closeModal('settingsModal')">✕</button></div>
-<div class="form">
-<div><label>Theme</label><select id="theme" onchange="setTheme(this.value)"><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="light">Light</option></select></div>
-<div><label>Refresh interval</label><select id="interval" onchange="setIntervalMs(this.value)"><option value="60000">1 minute</option><option value="120000">2 minutes</option><option value="300000">5 minutes</option></select></div>
-<div class="full"><button class="btn" onclick="resetWatchlist()">Reset to default watchlist</button></div>
-</div></div></div>
-
-<div id="diagModal" class="modal" onclick="if(event.target===this)closeModal('diagModal')"><div class="modalbox">
-<div class="modalhead"><h2>🩺 Diagnostics</h2><button class="btn" onclick="closeModal('diagModal')">✕</button></div>
-<div id="diagBody"></div>
+<input id="stockSearch" class="search" placeholder="Search company or ticker, e.g. DBS, UOB, U11.SI" oninput="renderResults">
+<div class="tags"><button class="tag" onclick="quickSearch('DBS')">DBS</button><button class="tag" onclick="quickSearch('OCBC')">OCBC</button><button class="tag" onclick="quickSearch('UOB')">UOB</button><button class="tag" onclick="quickSearch('Singtel')">Singtel</button><button class="tag" onclick="quickSearch('Sembcorp')">Sembcorp</button><button class="tag" onclick="quickSearch('CICT')">CICT</button></div>
+<div id="results"></div>
+<div class="note">Can't find it? Enter an SGX/Yahoo symbol ending in <b>.SI</b>.</div>
+<div style="display:flex;gap:8px;margin-top:12px"><input id="customTicker" class="search" style="margin:0" placeholder="Custom ticker, e.g. S58.SI"><button class="btn primary" onclick="addCustom()">Add</button></div>
 </div></div>
 
-<div id="eventModal" class="modal" onclick="if(event.target===this)closeModal('eventModal')"><div class="modalbox">
-<div class="modalhead"><h2 id="eventTitle">Event details</h2><button class="btn" onclick="closeModal('eventModal')">✕</button></div>
-<div id="eventBody"></div>
+<div id="manageModal" class="modal" onclick="if(event.target===this)closeModal('manageModal')"><div class="modalbox">
+<div class="modalhead"><h2>⚙ Manage Watchlist</h2><button class="btn" onclick="closeModal('manageModal')">✕</button></div><div id="manageList"></div>
+<div style="margin-top:15px"><button class="btn" onclick="resetWatchlist()">Reset to default 9</button></div>
 </div></div>
 
+
+
+<div id="diagModal" class="modal" onclick="if(event.target===this)closeModal('diagModal')">
+  <div class="modalbox">
+    <div class="modalhead">
+      <h2>🩺 Diagnostics</h2>
+      <button class="btn" onclick="closeModal('diagModal')">✕</button>
+    </div>
+    <div id="diagBody">
+      <div class="empty">Run a refresh to check the quote connection.</div>
+    </div>
+  </div>
+</div>
+
+<div id="guideModal" class="modal" onclick="if(event.target===this)closeModal('guideModal')"><div class="modalbox">
+<div class="modalhead"><h2>❓ How the SGX Buy Radar works</h2><button class="btn" onclick="closeModal('guideModal')">✕</button></div>
+<div style="line-height:1.55;color:var(--muted)">
+<p><b style="color:var(--text)">1. Watchlist:</b> Add or remove SGX stocks. The list is saved in this browser.</p>
+<p><b style="color:var(--text)">2. Quotes:</b> The browser calls your Cloudflare Worker, which retrieves market data and returns it to the dashboard.</p>
+<p><b style="color:var(--text)">3. Quote timestamp:</b> “Quote data updated” is when the API returned quote data. It is not a market-open signal and does not mean a recommendation was recalculated.</p>
+<p><b style="color:var(--text)">4. Missing price:</b> “⚠ DATA UNAVAILABLE” means the upstream provider did not return a usable price for that symbol. The site will not invent one.</p>
+<p><b style="color:var(--text)">5. Events:</b> A separate event feed should provide earnings, dividend announcement/ex-dividend/payment dates and an “Events updated” timestamp.</p>
+<p><b style="color:var(--text)">6. Analysis:</b> A separate analysis engine should combine price/trend, valuation, earnings, dividends and news to produce BUY / WAIT / HOLD / AVOID, with Buy Range, Lock-in Price, reasons and an “Analysis updated” timestamp.</p>
+<p><b style="color:var(--text)">7. Refresh:</b> Use ↻ Refresh for an immediate quote request. Automatic quote refresh runs every 2 minutes.</p>
+<hr style="border:0;border-top:1px solid var(--border)">
+<p><b style="color:var(--text)">Current V13.1 status:</b> Watchlist, themes, Cloudflare dynamic quote connection, quote timestamp, automatic refresh, diagnostics and missing-data handling are implemented. Multi-provider fallback, event data and the dynamic BUY/WAIT/HOLD engine require additional backend endpoints.</p>
+</div></div></div>
 <script>
 const API_BASE="https://sgstock.lucaschuaweiliat.workers.dev";
-const DEFAULT=[
-["UOB","U11.SI"],["OCBC","O39.SI"],["DBS","D05.SI"],["Singtel","Z74.SI"],
-["CICT","C38U.SI"],["Sembcorp","U96.SI"],["ST Engineering","S63.SI"],
-["DFI Retail","D01.SI"],["Genting Singapore","G13.SI"]
+const KEY="sgx_buy_radar_v11_watchlist", THEME_KEY="sgx_buy_radar_v11_theme";
+const CATALOG=[
+["DBS", "DBS Group Holdings Ltd", "D05.SI"],
+["OCBC", "Oversea-Chinese Banking Corporation", "O39.SI"],
+["UOB", "United Overseas Bank Limited", "U11.SI"],
+["Singtel", "Singapore Telecommunications Limited", "Z74.SI"],
+["Sembcorp Industries", "Sembcorp Industries Ltd", "U96.SI"],
+["Keppel", "Keppel Ltd.", "BN4.SI"],
+["ST Engineering", "Singapore Technologies Engineering Ltd", "S63.SI"],
+["Wilmar", "Wilmar International Limited", "F34.SI"],
+["Genting Singapore", "Genting Singapore Limited", "G13.SI"],
+["SATS", "SATS Ltd.", "S58.SI"],
+["DFI Retail", "DFI Retail Group Holdings Limited", "1KZ.SI"],
+["Hongkong Land", "Hongkong Land Holdings Limited", "H78.SI"],
+["CapitaLand Investment", "CapitaLand Investment Limited", "9CI.SI"],
+["City Developments", "City Developments Limited", "C09.SI"],
+["Jardine Matheson", "Jardine Matheson Holdings Ltd", "J36.SI"],
+["Jardine Strategic", "Jardine Strategic Holdings", "J37.SI"],
+["Thai Beverage", "Thai Beverage Public Company Limited", "Y92.SI"],
+["Yangzijiang Shipbuilding", "Yangzijiang Shipbuilding Holdings", "BS6.SI"],
+["ComfortDelGro", "ComfortDelGro Corporation Limited", "C52.SI"],
+["Singapore Airlines", "Singapore Airlines Limited", "C6L.SI"],
+["Singapore Exchange", "Singapore Exchange Limited", "S68.SI"],
+["CapitaLand Ascendas REIT", "CapitaLand Ascendas REIT", "A17U.SI"],
+["CapitaLand Integrated Commercial Trust", "CapitaLand Integrated Commercial Trust", "C38U.SI"],
+["CapitaLand China Trust", "CapitaLand China Trust", "AU8U.SI"],
+["Frasers Centrepoint Trust", "Frasers Centrepoint Trust", "J69U.SI"],
+["Frasers Logistics & Commercial Trust", "Frasers Logistics & Commercial Trust", "BUOU.SI"],
+["Mapletree Logistics Trust", "Mapletree Logistics Trust", "M44U.SI"],
+["Mapletree Industrial Trust", "Mapletree Industrial Trust", "ME8U.SI"],
+["Mapletree PanAsia Commercial Trust", "Mapletree PanAsia Commercial Trust", "N2IU.SI"],
+["Keppel DC REIT", "Keppel DC REIT", "AJBU.SI"],
+["Keppel REIT", "Keppel REIT", "K71U.SI"],
+["ParkwayLife REIT", "ParkwayLife REIT", "C2PU.SI"],
+["Suntec REIT", "Suntec REIT", "T82U.SI"],
+["Manulife US REIT", "Manulife US REIT", "BTOU.SI"],
+["Lendlease REIT", "Lendlease Global REIT", "JYEU.SI"],
+["Starhill Global REIT", "Starhill Global REIT", "P40U.SI"],
+["OUE REIT", "OUE REIT", "TS0U.SI"],
+["Daiwa House Logistics Trust", "Daiwa House Logistics Trust", "DHLU.SI"],
+["Digital Core REIT", "Digital Core REIT", "DCRU.SI"],
+["ESR-LOGOS REIT", "ESR-LOGOS REIT", "J91U.SI"],
+["Elite UK REIT", "Elite UK REIT", "MXNU.SI"],
+["IREIT Global", "IREIT Global", "UD1U.SI"],
+["Prime US REIT", "Prime US REIT", "OXMU.SI"],
+["United Hampshire US REIT", "United Hampshire US REIT", "ODBU.SI"],
+["United Overseas Insurance", "United Overseas Insurance", "U13.SI"],
+["Great Eastern", "Great Eastern Holdings", "G07.SI"],
+["Hong Leong Finance", "Hong Leong Finance", "S41.SI"],
+["Raffles Medical", "Raffles Medical Group", "BSL.SI"],
+["Riverstone Holdings", "Riverstone Holdings", "AP4.SI"],
+["Venture Corporation", "Venture Corporation", "V03.SI"],
+["Valuetronics", "Valuetronics Holdings", "BN2.SI"],
+["AEM Holdings", "AEM Holdings", "AWX.SI"],
+["UMS Holdings", "UMS Holdings", "558.SI"],
+["Nanofilm Technologies", "Nanofilm Technologies International", "MZH.SI"],
+["Frencken Group", "Frencken Group", "E28.SI"],
+["Fu Yu", "Fu Yu Corporation", "F13.SI"],
+["Micro-Mechanics", "Micro-Mechanics Holdings", "5DD.SI"],
+["STI ETF", "SPDR Straits Times Index ETF", "ES3.SI"],
+["Nikko AM STI ETF", "Nikko AM Singapore STI ETF", "G3B.SI"],
+["Nikko AM Singapore Dividend Equity Fund", "Nikko AM Singapore Dividend Equity Fund", "CLR.SI"],
+["Frasers Property", "Frasers Property Limited", "TQ5.SI"],
+["Bukit Sembawang Estates", "Bukit Sembawang Estates", "B61.SI"],
+["UOL Group", "UOL Group Limited", "U14.SI"],
+["GuocoLand", "GuocoLand Limited", "F17.SI"],
+["Olam Group", "Olam Group Limited", "VC2.SI"],
+["First Resources", "First Resources Limited", "EB5.SI"],
+["Golden Agri-Resources", "Golden Agri-Resources", "E5H.SI"],
+["Sheng Siong", "Sheng Siong Group", "OV8.SI"],
+["Food Empire", "Food Empire Holdings", "F03.SI"],
+["Japfa", "Japfa Ltd", "UD2.SI"],
+["Samudera Shipping", "Samudera Shipping Line", "S56.SI"],
+["Yangzijiang Financial", "Yangzijiang Financial Holding", "YF8.SI"],
+["SIA Engineering", "SIA Engineering Company", "S59.SI"],
+["Seatrium", "Seatrium", "5E2.SI"],
+["Sembcorp Marine", "Sembcorp Marine", "S51.SI"],
+["Rex International", "Rex International Holding", "5WH.SI"],
+["Geo Energy Resources", "Geo Energy Resources", "RE4.SI"],
+["Golden Energy and Resources", "Golden Energy and Resources", "AUE.SI"],
+["PEC", "PEC Ltd", "IX2.SI"],
+["Marco Polo Marine", "Marco Polo Marine", "5LY.SI"],
+["Best World", "Best World International", "CGN.SI"],
+["Civmec", "Civmec Limited", "P9D.SI"],
+["Oxley Holdings", "Oxley Holdings", "5UX.SI"],
+["Singapore Post", "Singapore Post", "S08.SI"],
+["GKE", "GKE Corporation", "595.SI"],
+["iFAST", "iFAST Corporation", "AIY.SI"],
+["PropNex", "PropNex", "OYY.SI"],
+["APAC Realty", "APAC Realty", "CLN.SI"],
+["Raffles Education", "Raffles Education", "NR7.SI"]
 ];
-let watchlist=JSON.parse(localStorage.getItem("sgx-v14-watchlist")||"null")||DEFAULT.map(x=>x[1]);
-let names=JSON.parse(localStorage.getItem("sgx-v14-names")||"null")||Object.fromEntries(DEFAULT);
-let data={};
-let timer=null;
-let refreshMs=Number(localStorage.getItem("sgx-v14-interval")||120000);
-
-function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
-function money(v){return Number.isFinite(Number(v))?"S$"+Number(v).toFixed(2):"—";}
-function pct(v){return Number.isFinite(Number(v))?`${Number(v)>=0?"+":""}${Number(v).toFixed(2)}%`:"—";}
-function date(v){return v?new Date(v).toLocaleDateString("en-SG",{day:"2-digit",month:"short",year:"numeric"}):"—";}
-function info(sym){return [names[sym]||sym,""];}
-
-function signal(q){
-  if(!q||!Number.isFinite(Number(q.price))) return ["WAIT","wait"];
-  const t=q.trend;
-  const price=Number(q.price), lo=Number(q.buyLow), hi=Number(q.buyHigh);
-  if(t==="Bullish" && Number.isFinite(lo)&&Number.isFinite(hi) && price>=lo && price<=hi) return ["BUY ZONE","buy"];
-  if(t==="Bearish" && Number.isFinite(Number(q.sma20)) && price<Number(q.sma20)) return ["WAIT","wait"];
-  return ["WAIT","wait"];
-}
-
-function render(){
-  const el=document.getElementById("watchlist");
-  if(!watchlist.length){el.innerHTML='<div class="empty">No stocks. Add one above.</div>';return;}
-  el.innerHTML=watchlist.map(sym=>{
-    const q=data[sym]||{}, name=names[sym]||sym, [sig,cls]=signal(q);
-    const events=q.events||{};
-    const trend=q.trend||"Unavailable";
-    const trendClass=trend==="Bullish"?"good":trend==="Bearish"?"bad":"warn";
-    return `<div class="card">
-      <div class="top"><div><div class="name">${esc(name)}</div><div class="ticker">${esc(sym)}</div></div><span class="signal ${cls}">${sig}</span></div>
-      <div class="price">${money(q.price)} <span class="${Number(q.changePct)>=0?'good':'bad'}" style="font-size:14px">${pct(q.changePct)}</span></div>
-      <div class="metrics">
-        <div class="metric"><small>Trend</small><b class="${trendClass}">${esc(trend)}</b></div>
-        <div class="metric"><small>RSI 14</small><b>${Number.isFinite(Number(q.rsi14))?Number(q.rsi14).toFixed(1):"—"}</b></div>
-        <div class="metric"><small>Market</small><b>${esc(q.marketState||"—")}</b></div>
-        <div class="metric"><small>SMA 20</small><b>${money(q.sma20)}</b></div>
-        <div class="metric"><small>SMA 50</small><b>${money(q.sma50)}</b></div>
-        <div class="metric"><small>Volume</small><b>${Number.isFinite(Number(q.volume))?Number(q.volume).toLocaleString():"—"}</b></div>
-      </div>
-      <div class="events">
-        <button class="event" onclick="showEvent('${sym}','earnings')"><small>📅 Earnings</small><b>${events.earnings?date(events.earnings):"Unavailable"}</b></button>
-        <button class="event" onclick="showEvent('${sym}','dividend')"><small>💰 Dividend</small><b>${events.exDividend?`Ex ${date(events.exDividend)}`:"Unavailable"}</b></button>
-        <button class="event" onclick="showEvent('${sym}','trend')"><small>📈 Trend</small><b>${esc(trend)}</b></button>
-        <button class="event" onclick="showEvent('${sym}','model')"><small>🎯 Entry</small><b>${money(q.buyLow)}–${money(q.buyHigh)}</b></button>
-      </div>
-      <div class="chart"><canvas id="c-${CSS.escape(sym)}"></canvas></div>
-      <div class="analysis">
-        <div class="row"><span>Preferred buy range</span><b>${money(q.buyLow)} – ${money(q.buyHigh)}</b></div>
-        <div class="row"><span>Model lock-in / support</span><b>${money(q.lockIn)}</b></div>
-        <div class="row"><span>Previous close</span><b>${money(q.previousClose)}</b></div>
-        <div class="row"><span>Quote timestamp</span><b>${q.marketTime?new Date(q.marketTime).toLocaleString():"—"}</b></div>
-      </div>
-    </div>`;
-  }).join("");
-  requestAnimationFrame(drawCharts);
-}
-
-function drawCharts(){
-  watchlist.forEach(sym=>{
-    const q=data[sym], c=document.getElementById("c-"+CSS.escape(sym));
-    if(!c||!q?.points?.length)return;
-    const ctx=c.getContext("2d"), dpr=devicePixelRatio||1, w=c.clientWidth||500,h=c.clientHeight||130;
-    c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-    const vals=q.points.map(p=>Number(p.c)).filter(Number.isFinite); if(vals.length<2)return;
-    const min=Math.min(...vals),max=Math.max(...vals),pad=(max-min||1)*.08;
-    ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--accent");ctx.lineWidth=2;ctx.beginPath();
-    vals.forEach((v,i)=>{const x=8+i*(w-16)/(vals.length-1),y=h-8-(v-(min-pad))/(max-min+2*pad)*(h-16);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
-  });
-}
-
-async function refresh(){
-  const api=document.getElementById("apiStatus"), qs=document.getElementById("quoteStatus");
+const DEFAULT=["U11.SI","D05.SI","O39.SI","Z74.SI","U96.SI","C38U.SI","1KZ.SI","S63.SI","BN4.SI"];
+let watchlist=load(), quotes={};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(x)&&x.length)return x}catch(e){}return DEFAULT.slice()}
+function save(){localStorage.setItem(KEY,JSON.stringify(watchlist));document.getElementById("count").textContent=watchlist.length}
+function setTheme(t){document.documentElement.dataset.theme=t==="midnight"?"":t;localStorage.setItem(THEME_KEY,t)}
+function loadTheme(){let t=localStorage.getItem(THEME_KEY)||"midnight";document.getElementById("theme").value=t;setTheme(t)}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function info(s){return CATALOG.find(x=>x[2]===s)||[s,s,s]}
+function openAdd(){document.getElementById("addModal").classList.add("show");document.getElementById("stockSearch").focus();renderResults()}
+function openManage(){renderManage();document.getElementById("manageModal").classList.add("show")}
+function openGuide(){document.getElementById("guideModal").classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function quickSearch(s){document.getElementById("stockSearch").value=s;renderResults()}
+function renderResults(){
+const q=document.getElementById("stockSearch").value.trim().toLowerCase();
+const a=CATALOG.filter(x=>!q||x.some(v=>v.toLowerCase().includes(q)));
+document.getElementById("results").innerHTML=a.slice(0,15).map(x=>`<div class="result"><div><b>${esc(x[0])}</b><small>${esc(x[1])} • ${esc(x[2])}</small></div><button class="btn ${watchlist.includes(x[2])?'':'primary'}" onclick="toggleStock('${x[2]}')">${watchlist.includes(x[2])?'✓ Added':'＋ Add'}</button></div>`).join("")||'<div class="empty">No match. Try a .SI ticker below.</div>'}
+function toggleStock(s){watchlist=watchlist.includes(s)?watchlist.filter(x=>x!==s):[...watchlist,s];save();renderResults();renderManage();refreshAll()}
+function addCustom(){let s=document.getElementById("customTicker").value.trim().toUpperCase();if(!s)return;if(!s.includes("."))s+=".SI";if(!/^[A-Z0-9]{1,12}\.SI$/.test(s)){alert("Use a ticker such as S58.SI");return}if(!watchlist.includes(s))watchlist.push(s);save();document.getElementById("customTicker").value="";closeModal("addModal");refreshAll()}
+function renderManage(){document.getElementById("manageList").innerHTML=watchlist.map(s=>{let x=info(s);return `<div class="result"><div><b>${esc(x[0])}</b><small>${esc(x[1])} • ${esc(s)}</small></div><button class="btn" onclick="toggleStock('${s}')">Remove</button></div>`}).join("")||'<div class="empty">Watchlist empty.</div>'}
+function resetWatchlist(){watchlist=DEFAULT.slice();save();closeModal("manageModal");refreshAll()}
+function money(n){return Number.isFinite(n)?`S$${n.toFixed(2)}`:"—"}
+function pct(n){return Number.isFinite(n)?`${n>=0?"+":""}${n.toFixed(2)}%`:"—"}
+async function refreshAll(){
+  const api=document.getElementById("apiStatus"),qs=document.getElementById("quoteStatus"),up=document.getElementById("updated"),as=document.getElementById("analysisStatus");
   api.textContent="Checking…";qs.textContent="Loading…";
   try{
-    const url=`${API_BASE}/api/quotes?symbols=${encodeURIComponent(watchlist.join(","))}&v=${Date.now()}`;
-    const r=await fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}});
+    const r=await fetch(`${API_BASE}/api/quotes?symbols=${encodeURIComponent(watchlist.join(","))}&v=${Date.now()}`,{cache:"no-store",headers:{"Accept":"application/json"}});
     if(!r.ok)throw new Error(`Worker HTTP ${r.status}`);
-    const j=await r.json();
-    if(!j.ok||!Array.isArray(j.quotes))throw new Error(j.error||"Invalid API response");
+    const j=await r.json();if(!Array.isArray(j.quotes))throw new Error(j.error||"Invalid API response");
     data=Object.fromEntries(j.quotes.filter(Boolean).map(q=>[q.symbol,q]));
-    api.textContent="🟢 Connected";qs.textContent=`${j.received}/${j.requested}`;
-    document.getElementById("quoteUpdated").textContent=j.quoteUpdated?new Date(j.quoteUpdated).toLocaleString():"—";
-    document.getElementById("analysisUpdated").textContent=j.analysisUpdated?new Date(j.analysisUpdated).toLocaleString():"—";
-    render();
-    renderDiagnostics();
-  }catch(e){
-    api.textContent="🔴 Failed";qs.textContent="Unavailable";
-    document.getElementById("quoteUpdated").textContent=e.message||String(e);
-    render();
-    renderDiagnostics(e);
+    const received=watchlist.filter(s=>getPrice(data[s])!==null).length;
+    api.textContent="🟢 Connected";qs.textContent=`${received}/${watchlist.length}`;up.textContent=j.updated?new Date(j.updated).toLocaleString():new Date().toLocaleString();as.textContent="🟢 Calculated locally";
+    render();await loadEvents();render();renderDiagnostics();
+  }catch(e){api.textContent="🔴 Failed";qs.textContent="Unavailable";up.textContent=e.message||String(e);as.textContent="Cannot calculate";render();renderDiagnostics(e)}
+}
+async function loadEvents(){
+  try{
+    const r=await fetch(`${API_BASE}/api/events?symbols=${encodeURIComponent(watchlist.join(","))}&v=${Date.now()}`,{cache:"no-store",headers:{"Accept":"application/json"}});
+    if(!r.ok)return;const j=await r.json();if(!Array.isArray(j.events))return;
+    j.events.forEach(e=>{if(e?.symbol&&data[e.symbol])data[e.symbol].events=e});
+  }catch(_){}
+}
+function renderDiagnostics(err){
+  const body = document.getElementById("diagBody");
+
+  if (!body) {
+    console.warn("Diagnostics panel is missing from the page.");
+    return;
   }
+
+  const rows = watchlist.map(sym => {
+    const q = quotes[sym];
+    const x = info(sym);
+    const ok = q && Number.isFinite(Number(q.price));
+
+    return `
+      <div class="result">
+        <div>
+          <b>${esc(x[0])}</b>
+          <small>${esc(sym)} • ${esc(x[1])}</small>
+        </div>
+        <div class="${ok ? 'diagok' : 'diagbad'}">
+          ${ok ? `✓ ${money(Number(q.price))}` : '✕ No usable price'}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const received = watchlist.filter(sym => {
+    const q = quotes[sym];
+    return q && Number.isFinite(Number(q.price));
+  }).length;
+
+  const errorBanner = err
+    ? `<div class="banner"><b>API error:</b> ${esc(err.message || err)}</div>`
+    : "";
+
+  body.innerHTML = `
+    ${errorBanner}
+    <div class="banner">
+      <b>Endpoint:</b>
+      <code>${esc(API_BASE)}/api/quotes?symbols=…</code><br>
+      <b>Coverage:</b> ${received}/${watchlist.length}<br>
+      <b>Last check:</b> ${new Date().toLocaleString()}
+    </div>
+    ${rows || '<div class="empty">Watchlist is empty.</div>'}
+    <div class="banner">
+      <b>What the status means:</b>
+      Connected means the Worker returned a valid JSON quote response.
+      A stock can still show “No usable price” if the upstream provider did not return a price for that ticker.
+      Quote timestamps are not the same thing as an updated BUY/WAIT analysis timestamp.
+    </div>
+  `;
 }
 
-function renderDiagnostics(err){
-  const body=document.getElementById("diagBody"); if(!body)return;
-  const good=watchlist.filter(s=>Number.isFinite(Number(data[s]?.price))).length;
-  body.innerHTML=`<div class="notice"><b>Endpoint:</b> ${esc(API_BASE)}/api/quotes?symbols=…<br><b>Coverage:</b> ${good}/${watchlist.length}<br><b>Last check:</b> ${new Date().toLocaleString()}${err?`<br><b class="badtxt">Error:</b> ${esc(err.message||err)}`:""}</div>`+
-  watchlist.map(s=>{const q=data[s],ok=Number.isFinite(Number(q?.price));return `<div class="result"><div><b>${esc(names[s]||s)}</b><small>${esc(s)}</small></div><div class="${ok?'goodtxt':'badtxt'}">${ok?`✓ ${money(q.price)}`:"✕ No usable price"}</div></div>`}).join("");
-}
-function openDiagnostics(){renderDiagnostics();openModal("diagModal");}
-function showEvent(sym,type){
-  const q=data[sym]||{},e=q.events||{}, title=document.getElementById("eventTitle"),body=document.getElementById("eventBody");
-  title.textContent=`${names[sym]||sym} • ${type==="earnings"?"📅 Earnings":type==="dividend"?"💰 Dividend":type==="trend"?"📈 Trend":"🎯 Entry model"}`;
-  if(type==="earnings") body.innerHTML=`<div class="notice"><b>Next earnings:</b> ${e.earnings?date(e.earnings):"Unavailable from current provider"}<br><b>Source:</b> ${esc(e.source||"—")}<br><br>${e.eventError?"The provider did not return a calendar event. Do not infer a date. Cross-check the company's investor-relations page / SGX announcement.":"This date is provider-supplied and should be cross-checked before trading."}</div>`;
-  else if(type==="dividend") body.innerHTML=`<div class="notice"><b>Ex-dividend:</b> ${e.exDividend?date(e.exDividend):"Unavailable"}<br><b>Payment:</b> ${e.dividendPayment?date(e.dividendPayment):"Unavailable"}<br><b>Annual rate:</b> ${Number.isFinite(Number(e.dividendRate))?money(e.dividendRate):"—"}<br><b>Yield:</b> ${Number.isFinite(Number(e.dividendYield))?(Number(e.dividendYield)*100).toFixed(2)+"%":"—"}<br><b>Source:</b> ${esc(e.source||"—")}</div>`;
-  else if(type==="trend") body.innerHTML=`<div class="notice"><h3 style="margin-top:0">Trend: ${esc(q.trend||"Unavailable")}</h3><div class="row"><span>Trend score</span><b>${q.trendScore??"—"}</b></div><div class="row"><span>RSI 14</span><b>${Number.isFinite(Number(q.rsi14))?Number(q.rsi14).toFixed(1):"—"}</b></div><div class="row"><span>SMA 20</span><b>${money(q.sma20)}</b></div><div class="row"><span>SMA 50</span><b>${money(q.sma50)}</b></div><p>This is a transparent technical model, not a prediction guarantee.</p></div>`;
-  else body.innerHTML=`<div class="notice"><div class="row"><span>Current price</span><b>${money(q.price)}</b></div><div class="row"><span>Preferred buy range</span><b>${money(q.buyLow)} – ${money(q.buyHigh)}</b></div><div class="row"><span>Model lock-in/support</span><b>${money(q.lockIn)}</b></div><p>The range is a rule-based estimate using recent price history, SMA and ATR. It is not a fundamental valuation target.</p></div>`;
-  openModal("eventModal");
-}
-function addStock(){const n=document.getElementById("newName").value.trim(),s=document.getElementById("newSymbol").value.trim().toUpperCase();if(!n||!/^[A-Z0-9.-]+$/.test(s))return alert("Enter a name and valid Yahoo symbol, e.g. C09.SI");if(!watchlist.includes(s))watchlist.push(s);names[s]=n;save();closeModal("addModal");render();refresh();}
-function resetWatchlist(){watchlist=DEFAULT.map(x=>x[1]);names=Object.fromEntries(DEFAULT);save();closeModal("settingsModal");render();refresh();}
-function save(){localStorage.setItem("sgx-v14-watchlist",JSON.stringify(watchlist));localStorage.setItem("sgx-v14-names",JSON.stringify(names));}
-function openModal(id){document.getElementById(id).classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
-function setIntervalMs(v){refreshMs=Number(v);localStorage.setItem("sgx-v14-interval",refreshMs);if(timer)clearInterval(timer);timer=setInterval(refresh,refreshMs)}
-function setTheme(t){localStorage.setItem("sgx-v14-theme",t);applyTheme(t)}
-function applyTheme(t){
-  const root=document.documentElement;
-  const themes={
-    midnight:["#0b1118","#121a24","#182231","#eef4fb","#91a0b2","#283548","#62a8ff"],
-    ocean:["#06151b","#0b2630","#103440","#eafcff","#8eb8c4","#24505c","#41c7e8"],
-    forest:["#09140e","#102017","#172a1d","#effaf0","#9db7a2","#2b4832","#66d18a"],
-    sunset:["#1a0e0b","#241713","#322019","#fff3ec","#c5a59a","#55342a","#ff9b6a"],
-    light:["#f3f6fa","#ffffff","#e9eef5","#17202b","#607084","#d6dee8","#2878e5"]
-  }[t]||null;
-  if(themes){["--bg","--card","--card2","--text","--muted","--border","--accent"].forEach((k,i)=>root.style.setProperty(k,themes[i]));}
-}
-const savedTheme=localStorage.getItem("sgx-v14-theme")||"midnight";applyTheme(savedTheme);
-document.getElementById("theme").value=savedTheme;document.getElementById("interval").value=String(refreshMs);
-render();refresh();timer=setInterval(refresh,refreshMs);
+
+loadTheme();save();renderCards();refreshAll();setInterval(refreshAll,120000);
 </script>
 </body>
 </html>
