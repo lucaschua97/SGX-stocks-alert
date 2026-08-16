@@ -1,407 +1,61 @@
-<!doctype html>
-<!-- SGX Buy Radar V15.0 — frontend matched to dynamic Cloudflare Worker -->
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SGX Buy Radar V15.0</title>
+<title>SGX Buy Radar V16</title>
 <style>
-:root{--bg:#0b1220;--card:#111c2e;--card2:#17243a;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;--border:#26364f}
-[data-theme=bloomberg]{--bg:#050505;--card:#101010;--card2:#181818;--text:#f5f5f5;--muted:#aaa;--primary:#f59e0b;--good:#00d084;--warn:#ffd166;--bad:#ff4d4d;--border:#303030}
-[data-theme=ocean]{--bg:#f1f7fc;--card:#fff;--card2:#e8f2f8;--text:#172033;--muted:#607086;--primary:#087ea4;--good:#087f5b;--warn:#b7791f;--bad:#c53030;--border:#d5e2ec}
-[data-theme=emerald]{--bg:#f4f8f5;--card:#fff;--card2:#e9f3ec;--text:#17201b;--muted:#64756b;--primary:#16855b;--good:#087f5b;--warn:#b7791f;--bad:#c53030;--border:#d5e2df}
-[data-theme=purple]{--bg:#f6f5fa;--card:#fff;--card2:#eeebf7;--text:#202124;--muted:#6b7280;--primary:#7048e8;--good:#087f5b;--warn:#b7791f;--bad:#c53030;--border:#ded9ed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1450px;margin:auto;padding:22px}
-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
-h1{margin:0;font-size:28px}.sub,.muted{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:9px 12px}.primary{background:var(--primary);border-color:var(--primary);color:#fff}
-.status{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.pill{padding:7px 10px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:13px;color:var(--muted)}.pill b{color:var(--text)}
-.note{background:var(--card2);border-radius:12px;padding:12px;color:var(--muted);font-size:13px}.section{margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}.section h2{font-size:18px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.top{display:flex;justify-content:space-between;gap:12px}.name{font-weight:750;font-size:17px}.ticker{font-size:12px;color:var(--muted);margin-top:3px}.price{font-size:27px;font-weight:800;margin-top:12px}
-.good{color:var(--good)}.bad{color:var(--bad)}.neutral{color:var(--muted)}.signal{padding:6px 9px;border-radius:8px;font-weight:700;font-size:12px;height:max-content}.watch{background:rgba(245,158,11,.14);color:var(--warn)}.nodata{background:rgba(239,68,68,.14);color:var(--bad)}
-.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.meta div{background:var(--card2);padding:9px;border-radius:10px}.meta small{display:block;color:var(--muted);font-size:11px}.meta strong{display:block;margin-top:2px}
-.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px}.diagok{color:var(--good);font-weight:700}.diagbad{color:var(--bad);font-weight:700}.banner{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px;margin:10px 0;color:var(--muted);line-height:1.45}.banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}
-.search{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin:14px 0}.result{display:flex;justify-content:space-between;align-items:center;padding:11px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card2)}.result small{display:block;color:var(--muted);margin-top:3px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tag{padding:5px 8px;border-radius:999px;border:1px solid var(--border);font-size:12px;background:var(--card);color:var(--text)}
-footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:700px){header{display:block}.actions{justify-content:flex-start;margin-top:12px}.wrap{padding:14px}.grid{grid-template-columns:1fr}}
+:root{--bg:#08111f;--p:#101c2e;--p2:#16243a;--b:#2b405d;--t:#f4f7fb;--m:#9cafc6;--a:#5ea7ff;--g:#25d366;--w:#ffb020;--r:#ff5b67}
+[data-theme=emerald]{--bg:#071510;--p:#0d2119;--p2:#123023;--b:#29513e;--a:#43d17d}
+[data-theme=ocean]{--bg:#06131a;--p:#0c222c;--p2:#10313e;--b:#2b5563;--a:#39c7ff}
+[data-theme=violet]{--bg:#110b1c;--p:#1c112c;--p2:#26163a;--b:#513b6d;--a:#b58cff}
+[data-theme=sunset]{--bg:#1a0d0a;--p:#281512;--p2:#351b16;--b:#694239;--a:#ff9a62}
+[data-theme=light]{--bg:#f4f7fb;--p:#fff;--p2:#edf3fb;--b:#cfdae8;--t:#172236;--m:#607089;--a:#287be5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1450px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand h1{font-size:clamp(28px,4vw,46px);margin:0}.brand h1 span{color:var(--a)}.brand p{margin:4px 0;color:var(--m)}
+.actions,.controls{display:flex;gap:9px;flex-wrap:wrap}.btn,select,input{border:1px solid var(--b);background:var(--p);color:var(--t);padding:11px 14px;border-radius:13px}.primary{background:var(--a);color:#07111e;font-weight:800}
+.status{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}.stat,.card{background:var(--p);border:1px solid var(--b);border-radius:19px;padding:17px}.stat small{display:block;color:var(--m);margin-bottom:5px}.stat strong{font-size:17px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--r);margin-right:6px}.ok{background:var(--g)}.notice{background:var(--p2);border:1px solid var(--b);padding:16px;border-radius:18px;color:var(--m);margin-bottom:20px}.notice b{color:var(--t)}
+.dash{display:grid;grid-template-columns:1.5fr .9fr;gap:18px}.heroScore{font-size:48px;font-weight:900}.muted{color:var(--m)}.heroGrid,.data,.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.mini,.dataBox,.score{background:var(--p2);border-radius:13px;padding:11px}.mini small,.dataBox small,.score small{display:block;color:var(--m);font-size:11px}.mini b,.dataBox b,.score b{font-size:16px}
+.head{display:flex;justify-content:space-between;align-items:end;margin:25px 0 10px}.head h2{margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.stockTop{display:flex;justify-content:space-between;gap:10px}.name{font-size:25px;font-weight:850}.symbol{color:var(--m)}.badge{padding:7px 11px;border-radius:999px;font-weight:850;font-size:12px}.buy{color:var(--g);background:#25d36622}.acc{color:var(--a);background:#5ea7ff22}.wait{color:var(--w);background:#ffb02022}.avoid{color:var(--r);background:#ff5b6722}
+.price{font-size:38px;font-weight:900;margin:17px 0 3px}.up{color:var(--g)}.down{color:var(--r)}.time{font-size:12px;color:var(--m)}
+.meters{display:grid;gap:8px;margin-top:14px}.meter{display:grid;grid-template-columns:90px 1fr 35px;gap:7px;font-size:12px;align-items:center}.bar{height:8px;background:#ffffff18;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}
+.events{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.event,.range{background:var(--p2);border:1px solid var(--b);border-radius:13px;padding:12px}.event small,.range small{color:var(--m)}.range{margin-top:12px}.explain{color:var(--m);font-size:13px;line-height:1.45;margin-top:10px}.source{font-size:11px;color:var(--m);margin-top:9px}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.modalBox{max-width:560px;width:100%;background:var(--p);border:1px solid var(--b);border-radius:20px;padding:20px}.form{display:grid;gap:10px}
+@media(max-width:1000px){.status{grid-template-columns:repeat(2,1fr)}.dash,.grid{grid-template-columns:1fr}}@media(max-width:600px){.wrap{padding:13px}.heroGrid,.data,.scores{grid-template-columns:1fr 1fr}.price{font-size:33px}}
+</style></head><body><div class="wrap">
+<header><div class="brand"><h1>📈 SGX Buy Radar <span>V16</span></h1><p>Quotes • fundamentals • valuation • events • news • technical entry</p></div>
+<div class="actions"><button class="btn primary" onclick="refreshAll()">↻ Refresh</button><button class="btn" onclick="addStock()">＋ Add Stock</button><button class="btn" onclick="manage()">⚙ Manage</button><button class="btn" onclick="how()">❓ How it works</button>
+<select id="theme" onchange="theme(this.value)"><option>midnight</option><option>emerald</option><option>ocean</option><option>violet</option><option>sunset</option><option>light</option></select></div></header>
 
-/* V15.0 */
-.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;margin:18px 0}
-.hero-card,.market-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
-.hero-card h2,.market-card h2{margin:0 0 6px;font-size:17px}.hero-big{font-size:34px;font-weight:850;letter-spacing:-.02em}.hero-sub{color:var(--muted);font-size:12px}
-.event-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.event-chip{border:1px solid var(--border);background:var(--card2);border-radius:11px;padding:8px 10px;min-width:130px}.event-chip small{display:block;color:var(--muted);font-size:10px}.event-chip b{display:block;margin-top:2px;font-size:12px}
-.card-headline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.decision{font-size:12px;font-weight:850;padding:7px 10px;border-radius:999px;white-space:nowrap}.decision.buy{background:rgba(34,197,94,.14);color:var(--good)}.decision.wait{background:rgba(245,158,11,.14);color:var(--warn)}.decision.hold{background:rgba(59,130,246,.14);color:var(--primary)}
-.quote-line{display:flex;align-items:baseline;gap:9px;margin:10px 0 2px}.quote-price{font-size:31px;font-weight:850}.quote-time{font-size:11px;color:var(--muted)}
-.signal-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.signal-box{background:var(--card2);padding:9px;border-radius:10px}.signal-box small{display:block;color:var(--muted);font-size:10px}.signal-box b{display:block;margin-top:2px;font-size:13px}
-.event-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.event-btn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:10px;padding:9px;text-align:left;cursor:pointer}.event-btn small{display:block;color:var(--muted);font-size:10px}.event-btn b{display:block;margin-top:3px;font-size:12px}
-.entry-panel{margin-top:12px;padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--card2)}.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.entry-grid div{padding:5px 0}.entry-grid small{display:block;color:var(--muted);font-size:10px}.entry-grid b{display:block;margin-top:2px}
-.chart-wrap{margin-top:12px;background:var(--card2);border-radius:12px;padding:7px}.chart-wrap canvas{width:100%;height:150px;display:block}.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:4px 3px 0}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--primary)}.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}
-.updated-note{font-size:10px;color:var(--muted);margin-top:9px}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.signal-row,.event-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.signal-row,.event-grid,.entry-grid{grid-template-columns:1fr 1fr}.quote-price{font-size:27px}}
+<div class="status"><div class="stat"><small>API</small><strong><span id="dot" class="dot"></span><span id="api">Checking…</span></strong></div><div class="stat"><small>Quotes</small><strong id="qs">—</strong></div><div class="stat"><small>Quote updated</small><strong id="qu">—</strong></div><div class="stat"><small>Analysis updated</small><strong id="au">—</strong></div><div class="stat"><small>Data coverage</small><strong id="cov">—</strong></div></div>
+<div class="notice"><b>V16 model:</b> Technical 30% • Fundamentals 25% • Valuation 20% • News 15% • Events 10%. Missing inputs reduce confidence; the dashboard never invents a price, event, valuation or news result.</div>
 
-/* V15 Buy Radar Score */
-.score-wrap{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 11px;border-radius:12px;background:var(--card2);border:1px solid var(--border)}
-.score-ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;border:4px solid var(--primary)}
-.score-meta{flex:1}.score-meta small{display:block;color:var(--muted);font-size:10px}.score-meta b{display:block;font-size:13px;margin-top:2px}
-.score-high{border-color:var(--good);color:var(--good)}.score-mid{border-color:var(--warn);color:var(--warn)}.score-low{border-color:var(--bad);color:var(--bad)}
-.factor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
-.factor{padding:8px;border-radius:9px;background:var(--card);border:1px solid var(--border)}
-.factor small{display:block;color:var(--muted);font-size:9px}.factor b{display:block;margin-top:2px;font-size:11px}
-.data-limits{margin-top:9px;font-size:10px;color:var(--muted);line-height:1.4}
-.fundamental-box{margin-top:9px;padding:9px;border-radius:9px;border:1px dashed var(--border);font-size:10px;color:var(--muted)}
+<section class="dash"><div class="card"><div class="muted">PORTFOLIO DECISION</div><div id="overall" class="heroScore">—</div><div id="verdict" style="font-size:23px;font-weight:850">Waiting for data…</div><p id="summary" class="muted">Refresh after connecting your Worker.</p><div class="heroGrid"><div class="mini"><small>Strongest candidate</small><b id="best">—</b></div><div class="mini"><small>Preferred entry</small><b id="bestEntry">—</b></div><div class="mini"><small>High confidence</small><b id="hc">—</b></div></div></div>
+<div class="card"><b>Before buying</b><ol class="muted"><li>Current price vs fair value</li><li>Fundamental quality</li><li>Valuation vs history/peers</li><li>Trend, RSI, moving averages</li><li>Earnings/dividend/news risk</li><li>Confidence and data coverage</li></ol></div></section>
 
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-<div><h1>📈 SGX Buy Radar <span style="color:var(--primary)">V15.0</span></h1><div class="sub">SGX watchlist • quotes • events • trend & entry decision support</div></div>
-<div class="actions">
-<button class="btn primary" onclick="openAdd()">＋ Add Stock</button>
-<button class="btn" onclick="openManage()">⚙ Manage</button><button class="btn" onclick="openGuide()">❓ How it works</button><button class="btn" onclick="openDiagnostics()">🩺 Diagnostics</button>
-<select class="btn" id="theme" onchange="setTheme(this.value)"><option value="midnight">🌌 Midnight</option><option value="bloomberg">🟠 Bloomberg</option><option value="ocean">🌊 Ocean</option><option value="emerald">🟢 Emerald</option><option value="purple">🟣 Purple</option></select>
-<button class="btn" onclick="refreshAll()">↻ Refresh</button>
-</div>
-</header>
-<div class="status">
-<div class="pill">API: <b id="apiStatus">Checking…</b></div><div class="pill">Quotes: <b id="quoteStatus">—</b></div><div class="pill">Quote data updated: <b id="updated">—</b></div><div class="pill">Analysis: <b id="analysisStatus">Pending</b></div><div class="pill">Watchlist: <b id="count">0</b></div>
-</div>
-<div class="note"><b>V15.0:</b> Quotes come through your Cloudflare Worker. Buy Radar Score, trend, RSI, moving averages and the technical entry zone are calculated from the returned price history. Event buttons are always visible; an event is only displayed when a backend feed actually returns it. Quote time and analysis time are shown separately.</div>
-
-<div class="hero-grid">
-  <div class="hero-card">
-    <h2>Decision dashboard</h2>
-    <div class="hero-big" id="marketHeadline">Waiting for market data…</div>
-    <div class="hero-sub" id="marketSub">The dashboard will never invent a price or corporate-event date.</div>
-    <div class="event-strip">
-      <div class="event-chip"><small>📅 NEXT EARNINGS</small><b id="nextEarnings">Unavailable</b></div>
-      <div class="event-chip"><small>💰 NEXT EX-DIVIDEND</small><b id="nextDividend">Unavailable</b></div>
-      <div class="event-chip"><small>📈 WATCHLIST TREND</small><b id="watchTrend">—</b></div>
-    </div>
-  </div>
-  <div class="market-card">
-    <h2>What to look at</h2>
-    <div class="reason">① Price vs preferred entry zone</div>
-    <div class="reason">② Trend + RSI + moving averages</div>
-    <div class="reason">③ Upcoming dividend / earnings risk</div>
-    <div class="reason">④ Quote timestamp vs analysis timestamp</div>
-  </div>
-</div>
-<div class="section"><h2>My Watchlist</h2><span class="sub">Search, add and organize SGX stocks</span></div>
-<div id="watchlist" class="grid"></div>
-<footer>Monitoring dashboard only. Quotes may be delayed and depend on the upstream source and market hours. Confirm prices, earnings and corporate actions against your broker and SGX announcements.</footer>
-</div>
-
-<div id="addModal" class="modal" onclick="if(event.target===this)closeModal('addModal')"><div class="modalbox">
-<div class="modalhead"><h2>＋ Add SGX Stock</h2><button class="btn" onclick="closeModal('addModal')">✕</button></div>
-<input id="stockSearch" class="search" placeholder="Search company or ticker, e.g. DBS, UOB, U11.SI" oninput="renderResults">
-<div class="tags"><button class="tag" onclick="quickSearch('DBS')">DBS</button><button class="tag" onclick="quickSearch('OCBC')">OCBC</button><button class="tag" onclick="quickSearch('UOB')">UOB</button><button class="tag" onclick="quickSearch('Singtel')">Singtel</button><button class="tag" onclick="quickSearch('Sembcorp')">Sembcorp</button><button class="tag" onclick="quickSearch('CICT')">CICT</button></div>
-<div id="results"></div>
-<div class="note">Can't find it? Enter an SGX/Yahoo symbol ending in <b>.SI</b>.</div>
-<div style="display:flex;gap:8px;margin-top:12px"><input id="customTicker" class="search" style="margin:0" placeholder="Custom ticker, e.g. S58.SI"><button class="btn primary" onclick="addCustom()">Add</button></div>
-</div></div>
-
-<div id="manageModal" class="modal" onclick="if(event.target===this)closeModal('manageModal')"><div class="modalbox">
-<div class="modalhead"><h2>⚙ Manage Watchlist</h2><button class="btn" onclick="closeModal('manageModal')">✕</button></div><div id="manageList"></div>
-<div style="margin-top:15px"><button class="btn" onclick="resetWatchlist()">Reset to default 9</button></div>
-</div></div>
-
-
-
-<div id="diagModal" class="modal" onclick="if(event.target===this)closeModal('diagModal')">
-  <div class="modalbox">
-    <div class="modalhead">
-      <h2>🩺 Diagnostics</h2>
-      <button class="btn" onclick="closeModal('diagModal')">✕</button>
-    </div>
-    <div id="diagBody">
-      <div class="empty">Run a refresh to check the quote connection.</div>
-    </div>
-  </div>
-</div>
-
-<div id="guideModal" class="modal" onclick="if(event.target===this)closeModal('guideModal')"><div class="modalbox">
-<div class="modalhead"><h2>❓ How the SGX Buy Radar works</h2><button class="btn" onclick="closeModal('guideModal')">✕</button></div>
-<div style="line-height:1.55;color:var(--muted)">
-<p><b style="color:var(--text)">1. Watchlist:</b> Add or remove SGX stocks. The list is saved in this browser.</p>
-<p><b style="color:var(--text)">2. Quotes:</b> The browser calls your Cloudflare Worker, which retrieves market data and returns it to the dashboard.</p>
-<p><b style="color:var(--text)">3. Quote timestamp:</b> “Quote data updated” is when the API returned quote data. It is not a market-open signal and does not mean a recommendation was recalculated.</p>
-<p><b style="color:var(--text)">4. Missing price:</b> “⚠ DATA UNAVAILABLE” means the upstream provider did not return a usable price for that symbol. The site will not invent one.</p>
-<p><b style="color:var(--text)">5. Events:</b> A separate event feed should provide earnings, dividend announcement/ex-dividend/payment dates and an “Events updated” timestamp.</p>
-<p><b style="color:var(--text)">6. Analysis:</b> V15 calculates a transparent <b>Buy Radar Score / 100</b> from the live price history returned by the Worker: trend, price vs SMA20/SMA50, RSI, recent momentum and position inside the recent range. The website does <b>not</b> pretend that fundamentals or news are connected unless a backend endpoint actually supplies them.</p>
-<p><b style="color:var(--text)">7. Refresh:</b> Use ↻ Refresh for an immediate quote request. Automatic quote refresh runs every 2 minutes.</p>
-<hr style="border:0;border-top:1px solid var(--border)">
-<p><b style="color:var(--text)">Current V15 status:</b> Watchlist, themes, Cloudflare dynamic quote connection, quote timestamp, automatic refresh, diagnostics and missing-data handling are implemented. Multi-provider fallback, event data and the dynamic BUY/WAIT/HOLD engine require additional backend endpoints.</p>
-</div></div></div>
-
+<div class="head"><h2>My Watchlist</h2><span id="count" class="muted"></span></div><div id="grid" class="grid"></div>
+<footer class="muted" style="padding:30px 0">Monitoring and decision-support only. Quotes may be delayed. Confirm prices, corporate actions and announcements with your broker/SGX before trading.</footer></div>
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div id="modalBox" class="modalBox"></div></div>
 
 <script>
 const API_BASE="https://sgstock.lucaschuaweiliat.workers.dev";
-const KEY="sgx_buy_radar_v15_watchlist", THEME_KEY="sgx_buy_radar_v15_theme";
-
-const CATALOG=[
-["DBS","DBS Group Holdings Ltd","D05.SI"],["OCBC","Oversea-Chinese Banking Corporation","O39.SI"],
-["UOB","United Overseas Bank Limited","U11.SI"],["Singtel","Singapore Telecommunications Limited","Z74.SI"],
-["Sembcorp Industries","Sembcorp Industries Ltd","U96.SI"],["Keppel","Keppel Ltd.","BN4.SI"],
-["ST Engineering","Singapore Technologies Engineering Ltd","S63.SI"],["Wilmar","Wilmar International Limited","F34.SI"],
-["Genting Singapore","Genting Singapore Limited","G13.SI"],["SATS","SATS Ltd.","S58.SI"],
-["DFI Retail","DFI Retail Group Holdings Limited","1KZ.SI"],["Hongkong Land","Hongkong Land Holdings Limited","H78.SI"],
-["CapitaLand Investment","CapitaLand Investment Limited","9CI.SI"],["City Developments","City Developments Limited","C09.SI"],
-["Jardine Matheson","Jardine Matheson Holdings Ltd","J36.SI"],["Thai Beverage","Thai Beverage Public Company Limited","Y92.SI"],
-["Yangzijiang Shipbuilding","Yangzijiang Shipbuilding Holdings","BS6.SI"],["ComfortDelGro","ComfortDelGro Corporation Limited","C52.SI"],
-["Singapore Airlines","Singapore Airlines Limited","C6L.SI"],["Singapore Exchange","Singapore Exchange Limited","S68.SI"],
-["CapitaLand Ascendas REIT","CapitaLand Ascendas REIT","A17U.SI"],["CapitaLand Integrated Commercial Trust","CapitaLand Integrated Commercial Trust","C38U.SI"],
-["CapitaLand China Trust","CapitaLand China Trust","AU8U.SI"],["Frasers Centrepoint Trust","Frasers Centrepoint Trust","J69U.SI"],
-["Frasers Logistics & Commercial Trust","Frasers Logistics & Commercial Trust","BUOU.SI"],["Mapletree Logistics Trust","Mapletree Logistics Trust","M44U.SI"],
-["Mapletree Industrial Trust","Mapletree Industrial Trust","ME8U.SI"],["Mapletree PanAsia Commercial Trust","Mapletree PanAsia Commercial Trust","N2IU.SI"],
-["Keppel DC REIT","Keppel DC REIT","AJBU.SI"],["Keppel REIT","Keppel REIT","K71U.SI"],
-["ParkwayLife REIT","ParkwayLife REIT","C2PU.SI"],["Suntec REIT","Suntec REIT","T82U.SI"],
-["Lendlease REIT","Lendlease Global REIT","JYEU.SI"],["Starhill Global REIT","Starhill Global REIT","P40U.SI"],
-["OUE REIT","OUE REIT","TS0U.SI"],["Daiwa House Logistics Trust","Daiwa House Logistics Trust","DHLU.SI"],
-["Digital Core REIT","Digital Core REIT","DCRU.SI"],["ESR-LOGOS REIT","ESR-LOGOS REIT","J91U.SI"],
-["Elite UK REIT","Elite UK REIT","MXNU.SI"],["IREIT Global","IREIT Global","UD1U.SI"],
-["Prime US REIT","Prime US REIT","OXMU.SI"],["United Hampshire US REIT","United Hampshire US REIT","ODBU.SI"],
-["United Overseas Insurance","United Overseas Insurance","U13.SI"],["Great Eastern","Great Eastern Holdings","G07.SI"],
-["Hong Leong Finance","Hong Leong Finance","S41.SI"],["Raffles Medical","Raffles Medical Group","BSL.SI"],
-["Riverstone","Riverstone Holdings","AP4.SI"],["Venture","Venture Corporation","V03.SI"],
-["Valuetronics","Valuetronics Holdings","BN2.SI"],["AEM","AEM Holdings","AWX.SI"],
-["UMS","UMS Holdings","558.SI"],["Nanofilm","Nanofilm Technologies International","MZH.SI"],
-["Frencken","Frencken Group","E28.SI"],["Fu Yu","Fu Yu Corporation","F13.SI"],
-["Micro-Mechanics","Micro-Mechanics Holdings","5DD.SI"],["STI ETF","SPDR Straits Times Index ETF","ES3.SI"],
-["Nikko AM STI ETF","Nikko AM Singapore STI ETF","G3B.SI"],["Frasers Property","Frasers Property Limited","TQ5.SI"],
-["Bukit Sembawang Estates","Bukit Sembawang Estates","B61.SI"],["UOL Group","UOL Group Limited","U14.SI"],
-["GuocoLand","GuocoLand Limited","F17.SI"],["Olam Group","Olam Group Limited","VC2.SI"],
-["First Resources","First Resources Limited","EB5.SI"],["Golden Agri-Resources","Golden Agri-Resources","E5H.SI"],
-["Sheng Siong","Sheng Siong Group","OV8.SI"],["Food Empire","Food Empire Holdings","F03.SI"],
-["Japfa","Japfa Ltd","UD2.SI"],["Samudera Shipping","Samudera Shipping Line","S56.SI"],
-["Yangzijiang Financial","Yangzijiang Financial Holding","YF8.SI"],["SIA Engineering","SIA Engineering Company","S59.SI"],
-["Seatrium","Seatrium","5E2.SI"],["Rex International","Rex International Holding","5WH.SI"],
-["Geo Energy Resources","Geo Energy Resources","RE4.SI"],["PEC","PEC Ltd","IX2.SI"],
-["Marco Polo Marine","Marco Polo Marine","5LY.SI"],["Best World","Best World International","CGN.SI"],
-["Civmec","Civmec Limited","P9D.SI"],["Oxley Holdings","Oxley Holdings","5UX.SI"],
-["Singapore Post","Singapore Post","S08.SI"],["GKE","GKE Corporation","595.SI"],
-["iFAST","iFAST Corporation","AIY.SI"],["PropNex","PropNex","OYY.SI"],["APAC Realty","APAC Realty","CLN.SI"],
-["Raffles Education","Raffles Education","NR7.SI"]
-];
-
-const DEFAULT=["U11.SI","D05.SI","O39.SI","Z74.SI","U96.SI","C38U.SI","1KZ.SI","S63.SI","BN4.SI"];
-let watchlist=loadWatchlist(), quotes={}, events={};
-
-function loadWatchlist(){try{const x=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(x)&&x.length)return x.filter(Boolean)}catch(e){}return DEFAULT.slice()}
-function save(){localStorage.setItem(KEY,JSON.stringify(watchlist));const c=document.getElementById("count");if(c)c.textContent=watchlist.length}
-function setTheme(t){document.documentElement.dataset.theme=t==="midnight"?"":t;localStorage.setItem(THEME_KEY,t)}
-function loadTheme(){const t=localStorage.getItem(THEME_KEY)||"midnight";const el=document.getElementById("theme");if(el)el.value=t;setTheme(t)}
-function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
-function info(s){return CATALOG.find(x=>x[2]===s)||[s,s,s]}
-function num(v){const n=Number(v);return Number.isFinite(n)?n:null}
-function getPrice(q){if(!q)return null;for(const v of [q.price,q.regularMarketPrice,q.lastPrice,q.close,q.c]){const n=num(v);if(n!==null)return n}const p=getPoints(q);return p.length?p[p.length-1].c:null}
-function getPoints(q){return Array.isArray(q?.points)?q.points.map(p=>({t:Number(p.t),c:num(p.c),o:num(p.o),h:num(p.h),l:num(p.l),v:num(p.v)})).filter(p=>p.c!==null):[]}
-function money(n){return n===null||!Number.isFinite(n)?"—":`S$${n.toFixed(2)}`}
-function pct(n){return n===null||!Number.isFinite(n)?"—":`${n>=0?"+":""}${n.toFixed(2)}%`}
-function fmtTime(s){if(!s)return"—";try{return new Date(s).toLocaleString()}catch(e){return"—"}}
-
-function sma(a,n){if(a.length<n)return null;const x=a.slice(-n);return x.reduce((s,v)=>s+v,0)/n}
-function rsi(a,n=14){if(a.length<n+1)return null;let gain=0,loss=0;for(let i=a.length-n;i<a.length;i++){const d=a[i]-a[i-1];if(d>0)gain+=d;else loss-=d}if(loss===0)return 100;return 100-(100/(1+gain/loss))}
-function slopePct(a,n=20){if(a.length<n)return null;const x=a.slice(-n),first=x[0],last=x[x.length-1];return first?((last-first)/first)*100:null}
-function clamp(n,a=0,b=100){return Math.max(a,Math.min(b,n))}
-
-function analysis(q){
-  const pts=getPoints(q), a=pts.map(p=>p.c), price=getPrice(q);
-  if(price===null||a.length<10)return {ok:false,score:null,decision:"WAIT",trend:"Unavailable",rsi:null,s20:null,s50:null,entryLow:null,entryHigh:null,lock:null,reason:"Not enough usable price history"};
-  const s20=sma(a,20), s50=sma(a,50), r=rsi(a,14), sl=slopePct(a,20);
-  const recent=a.slice(-Math.min(50,a.length)), low=Math.min(...recent), high=Math.max(...recent), range=high-low||1;
-  const pos=clamp(((price-low)/range)*100);
-  let trend="Sideways";
-  if(sl!==null&&sl>1&&price>=(s20??price))trend="Bullish";
-  else if(sl!==null&&sl<-1&&price<(s20??price))trend="Bearish";
-
-  // Transparent technical scoring only. It deliberately does not claim news/fundamental coverage.
-  const trendScore=trend==="Bullish"?90:trend==="Sideways"?55:20;
-  const maScore=s20===null?50:(price<=s20*1.005?85:price<=s20*1.03?65:35);
-  const rsiScore=r===null?50:(r<30?95:r<45?85:r<60?75:r<70?60:r<80?35:15);
-  const momentumScore=sl===null?50:(sl>3?80:sl>1?70:sl>-1?55:sl>-3?35:20);
-  const rangeScore=pos<=35?90:pos<=55?75:pos<=70?55:pos<=85?35:15;
-  const score=Math.round(
-    trendScore*.25+
-    maScore*.20+
-    rsiScore*.20+
-    momentumScore*.15+
-    rangeScore*.20
-  );
-
-  const base=Math.min(price,s20??price,low);
-  const entryLow=Math.max(0,base*.985);
-  const entryHigh=Math.max(entryLow,base*1.005);
-  const lock=s50??s20??low;
-
-  let decision="MONITOR";
-  if(score>=78 && price<=entryHigh)decision="BUY ZONE";
-  else if(score>=78 && price>entryHigh)decision="HOLD / DON'T CHASE";
-  else if(score<45||trend==="Bearish")decision="WAIT";
-
-  const reason=decision==="BUY ZONE"
-    ?"High technical score and price is near the calculated entry zone."
-    :decision==="HOLD / DON'T CHASE"
-    ?"Technical setup is strong, but price is above the preferred entry zone."
-    :decision==="WAIT"
-    ?"Technical score or trend is weak; wait for a better setup."
-    :"Mixed technical signals; monitor the entry zone.";
-
-  return {ok:true,price,s20,s50,rsi:r,trend,score,decision,entryLow,entryHigh,lock,low,high,pos,sl,
-    factors:{trend:trendScore,ma:maScore,rsi:rsiScore,momentum:momentumScore,range:rangeScore},reason};
-}
-
-function decisionClass(d){return d==="BUY ZONE"?"buy":d==="HOLD / DON'T CHASE"?"hold":"wait"}
-function scoreClass(s){return s>=78?"score-high":s>=55?"score-mid":"score-low"}
-
-function drawChart(canvas,pts){
-  if(!canvas||!pts.length)return;
-  const dpr=devicePixelRatio||1,w=canvas.clientWidth||500,h=150;
-  canvas.width=w*dpr;canvas.height=h*dpr;
-  const c=canvas.getContext("2d");c.scale(dpr,dpr);c.clearRect(0,0,w,h);
-  const vals=pts.map(p=>p.c),min=Math.min(...vals),max=Math.max(...vals),range=max-min||1;
-  c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()||"#3b82f6";
-  c.lineWidth=2;c.beginPath();
-  vals.forEach((v,i)=>{const x=8+i*(w-16)/Math.max(1,vals.length-1),y=h-12-(v-min)/range*(h-24);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});c.stroke();
-  const s20=sma(vals,20);
-  if(s20!==null){c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--good").trim()||"#22c55e";const y=h-12-(s20-min)/range*(h-24);c.setLineDash([5,4]);c.beginPath();c.moveTo(8,y);c.lineTo(w-8,y);c.stroke();c.setLineDash([])}
-}
-
-function card(q){
-  const sym=q.symbol,x=info(sym),price=getPrice(q),pts=getPoints(q),an=analysis(q),ev=events[sym]||{},ch=num(q.changePct);
-  const decision=an.ok?an.decision:"WAIT",score=an.score;
-  const earn=ev.earnings?fmtTime(ev.earnings):"Unavailable",ex=ev.exDividend?fmtTime(ev.exDividend):"Unavailable";
-  const divRate=num(ev.dividendRate);
-  const scoreText=score===null?"—":score;
-  return `<article class="card">
-    <div class="card-headline"><div><div class="name">${esc(x[0])}</div><div class="ticker">${esc(sym)} • ${esc(x[1])}</div></div><span class="decision ${decisionClass(decision)}">${esc(decision)}</span></div>
-    <div class="quote-line"><div class="quote-price">${money(price)}</div><div class="${ch!==null?(ch>=0?'good':'bad'):'neutral'}">${pct(ch)}</div></div>
-    <div class="quote-time">Quote: ${fmtTime(q.marketTime||q.updated)}</div>
-
-    <div class="score-wrap">
-      <div class="score-ring ${scoreClass(score??0)}">${scoreText}</div>
-      <div class="score-meta"><small>BUY RADAR SCORE / 100</small><b>${an.ok?esc(an.reason):"Technical analysis unavailable"}</b></div>
-    </div>
-
-    <div class="signal-row">
-      <div class="signal-box"><small>Trend</small><b>${an.ok?esc(an.trend):"—"}</b></div>
-      <div class="signal-box"><small>RSI 14</small><b>${an.rsi===null?"—":an.rsi.toFixed(1)}</b></div>
-      <div class="signal-box"><small>SMA 20</small><b>${money(an.s20)}</b></div>
-      <div class="signal-box"><small>SMA 50</small><b>${money(an.s50)}</b></div>
-    </div>
-
-    <div class="factor-grid">
-      <div class="factor"><small>Trend factor</small><b>${an.ok?an.factors.trend:"—"}/100</b></div>
-      <div class="factor"><small>MA factor</small><b>${an.ok?an.factors.ma:"—"}/100</b></div>
-      <div class="factor"><small>RSI factor</small><b>${an.ok?an.factors.rsi:"—"}/100</b></div>
-      <div class="factor"><small>Momentum</small><b>${an.ok?an.factors.momentum:"—"}/100</b></div>
-      <div class="factor"><small>Range position</small><b>${an.ok?an.factors.range:"—"}/100</b></div>
-      <div class="factor"><small>News / valuation</small><b>Not connected</b></div>
-    </div>
-
-    <div class="event-grid">
-      <button class="event-btn" onclick="showEvent('${sym}','earnings')"><small>📅 Earnings</small><b>${esc(earn)}</b></button>
-      <button class="event-btn" onclick="showEvent('${sym}','dividend')"><small>💰 Dividend</small><b>${esc(ex)}${divRate!==null?` • ${money(divRate)}`:""}</b></button>
-      <button class="event-btn" onclick="showEvent('${sym}','trend')"><small>📈 Trend</small><b>${an.ok?esc(an.trend):"Unavailable"}</b></button>
-      <button class="event-btn" onclick="showEvent('${sym}','entry')"><small>🎯 Entry</small><b>${an.ok?`${money(an.entryLow)}–${money(an.entryHigh)}`:"Unavailable"}</b></button>
-    </div>
-
-    <div class="entry-panel">
-      <div class="entry-grid">
-        <div><small>Preferred technical buy range</small><b>${an.ok?`${money(an.entryLow)} – ${money(an.entryHigh)}`:"—"}</b></div>
-        <div><small>Lock-in / support reference</small><b>${money(an.lock)}</b></div>
-        <div><small>Recent intraday range</small><b>${an.ok?`${money(an.low)} – ${money(an.high)}`:"—"}</b></div>
-      </div>
-      <div class="updated-note">${esc(an.reason)} Technical score only. It does not include fundamentals, analyst targets or live news unless a connected backend feed supplies them.</div>
-    </div>
-
-    <div class="fundamental-box"><b>Fundamental / news status:</b> Not connected in V15. This prevents the dashboard from pretending that a technical score is a full investment forecast.</div>
-    <div class="chart-wrap"><canvas id="chart-${esc(sym.replace(/[^A-Za-z0-9]/g,""))}"></canvas><div class="legend">● Price &nbsp; ┄ SMA20</div></div>
-    ${q.error&&!price?`<div class="banner"><b>Data unavailable:</b> ${esc(q.error)}</div>`:""}
-  </article>`;
-}
-
-function render(){
-  const box=document.getElementById("watchlist");if(!box)return;
-  if(!watchlist.length){box.innerHTML='<div class="empty">Watchlist is empty.</div>';return}
-  box.innerHTML=watchlist.map(s=>card(quotes[s]||{symbol:s,price:null,points:[]})).join("");
-  watchlist.forEach(s=>{const q=quotes[s];if(q)drawChart(document.getElementById("chart-"+s.replace(/[^A-Za-z0-9]/g,"")),getPoints(q))});
-  updateDashboard();
-}
-
-function updateDashboard(){
-  const valid=watchlist.map(s=>quotes[s]).filter(q=>getPrice(q)!==null), a=valid.map(analysis).filter(x=>x.ok);
-  const buys=a.filter(x=>x.decision==="BUY ZONE").length, bulls=a.filter(x=>x.trend==="Bullish").length;
-  const avg=a.length?Math.round(a.reduce((s,x)=>s+x.score,0)/a.length):null;
-  document.getElementById("marketHeadline").textContent=avg!==null?`Buy Radar average: ${avg}/100`:"Waiting for market data…";
-  document.getElementById("marketSub").textContent=valid.length?`${valid.length}/${watchlist.length} stocks have usable prices • ${buys} BUY ZONE • ${bulls} bullish • technical score only`:"The dashboard will not invent a price or event date.";
-  const nextD=Object.values(events).map(e=>e.exDividend).filter(Boolean).sort()[0],nextE=Object.values(events).map(e=>e.earnings).filter(Boolean).sort()[0];
-  document.getElementById("nextDividend").textContent=nextD?fmtTime(nextD):"Unavailable";
-  document.getElementById("nextEarnings").textContent=nextE?fmtTime(nextE):"Unavailable";
-  document.getElementById("watchTrend").textContent=a.length?`${bulls}/${a.length} bullish`:"—";
-}
-
-function renderResults(){
-  const q=document.getElementById("stockSearch").value.trim().toLowerCase(),a=CATALOG.filter(x=>!q||x.some(v=>String(v).toLowerCase().includes(q)));
-  document.getElementById("results").innerHTML=a.slice(0,20).map(x=>`<div class="result"><div><b>${esc(x[0])}</b><small>${esc(x[1])} • ${esc(x[2])}</small></div><button class="btn ${watchlist.includes(x[2])?"":"primary"}" onclick="toggleStock('${x[2]}')">${watchlist.includes(x[2])?"✓ Added":"＋ Add"}</button></div>`).join("")||'<div class="empty">No match. Try a .SI ticker.</div>';
-}
-function openAdd(){document.getElementById("addModal").classList.add("show");document.getElementById("stockSearch").focus();renderResults()}
-function openManage(){renderManage();document.getElementById("manageModal").classList.add("show")}
-function openGuide(){document.getElementById("guideModal").classList.add("show")}
-function openDiagnostics(){renderDiagnostics();document.getElementById("diagModal").classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
-function quickSearch(s){document.getElementById("stockSearch").value=s;renderResults()}
-function toggleStock(s){watchlist=watchlist.includes(s)?watchlist.filter(x=>x!==s):[...watchlist,s];save();renderResults();renderManage();refreshAll()}
-function addCustom(){let s=document.getElementById("customTicker").value.trim().toUpperCase();if(!s)return;if(!s.includes("."))s+=".SI";if(!/^[A-Z0-9]{1,12}\.SI$/.test(s)){alert("Use a ticker such as S58.SI");return}if(!watchlist.includes(s))watchlist.push(s);save();document.getElementById("customTicker").value="";closeModal("addModal");refreshAll()}
-function renderManage(){document.getElementById("manageList").innerHTML=watchlist.map(s=>{let x=info(s);return `<div class="result"><div><b>${esc(x[0])}</b><small>${esc(x[1])} • ${esc(s)}</small></div><button class="btn" onclick="toggleStock('${s}')">Remove</button></div>`}).join("")||'<div class="empty">Watchlist empty.</div>'}
-function resetWatchlist(){watchlist=DEFAULT.slice();save();closeModal("manageModal");refreshAll()}
-function showEvent(sym,type){
-  const q=quotes[sym],an=analysis(q||{}),ev=events[sym]||{},x=info(sym);let msg="";
-  if(type==="earnings")msg=ev.earnings?`Next earnings: ${fmtTime(ev.earnings)}`:"No earnings date was returned by the current backend feed.";
-  if(type==="dividend")msg=ev.exDividend?`Next ex-dividend: ${fmtTime(ev.exDividend)}${ev.dividendRate?`\nAmount: ${money(Number(ev.dividendRate))}`:""}`:"No future dividend event was returned by the current backend feed.";
-  if(type==="trend")msg=an.ok?`Trend: ${an.trend}\nScore: ${an.score}/100\nRSI: ${an.rsi?.toFixed(1)??"—"}\nSMA20: ${money(an.s20)}\nSMA50: ${money(an.s50)}`:"Not enough price history.";
-  if(type==="entry")msg=an.ok?`Preferred technical entry: ${money(an.entryLow)} – ${money(an.entryHigh)}\nLock-in/support reference: ${money(an.lock)}\nCurrent: ${money(getPrice(q))}\n\nThis is technical decision support, not a guaranteed prediction.`:"Not enough price data.";
-  alert(`${x[0]} (${sym})\n\n${msg}`);
-}
-function renderDiagnostics(){
-  const body=document.getElementById("diagBody");if(!body)return;
-  const rows=watchlist.map(s=>{const q=quotes[s],p=getPrice(q);return `<div class="result"><div><b>${esc(info(s)[0])}</b><small>${esc(s)}</small></div><div class="${p!==null?"diagok":"diagbad"}">${p!==null?"✓ "+money(p):"✕ No usable price"}</div></div>`}).join("");
-  const ok=watchlist.filter(s=>getPrice(quotes[s])!==null).length;
-  body.innerHTML=`<div class="banner"><b>Worker:</b> ${esc(API_BASE)}<br><b>Quote coverage:</b> ${ok}/${watchlist.length}<br><b>Events:</b> ${Object.keys(events).length}/${watchlist.length}<br><b>Analysis:</b> ${ok? "Technical scoring available":"Waiting for quote data"}<br><b>Last refresh:</b> ${new Date().toLocaleString()}</div>${rows}`;
-}
-
-async function loadEvents(){
-  try{
-    const r=await fetch(`${API_BASE}/api/events?symbols=${encodeURIComponent(watchlist.join(","))}&v=${Date.now()}`,{cache:"no-store"});
-    if(!r.ok)throw new Error(`Events HTTP ${r.status}`);
-    const j=await r.json();
-    if(Array.isArray(j.events))events=Object.fromEntries(j.events.map(e=>[e.symbol,e]));
-  }catch(e){console.warn("Events unavailable",e)}
-}
-
-async function refreshAll(){
-  const api=document.getElementById("apiStatus"),qs=document.getElementById("quoteStatus"),up=document.getElementById("updated"),as=document.getElementById("analysisStatus");
-  api.textContent="Checking…";qs.textContent="Loading…";as.textContent="Calculating…";
-  try{
-    const r=await fetch(`${API_BASE}/api/quotes?symbols=${encodeURIComponent(watchlist.join(","))}&v=${Date.now()}`,{cache:"no-store",headers:{"Accept":"application/json"}});
-    if(!r.ok)throw new Error(`Worker HTTP ${r.status}`);
-    const j=await r.json();if(!Array.isArray(j.quotes))throw new Error(j.error||"Invalid /api/quotes response");
-    quotes=Object.fromEntries(j.quotes.map(q=>[q.symbol,q]));
-    const received=watchlist.filter(s=>getPrice(quotes[s])!==null).length;
-    api.textContent="🟢 Connected";qs.textContent=`${received}/${watchlist.length}`;up.textContent=j.updated?fmtTime(j.updated):new Date().toLocaleString();
-    render();await loadEvents();render();
-    as.textContent=`🟢 Technical score calculated • ${new Date().toLocaleTimeString()}`;renderDiagnostics();
-  }catch(e){
-    api.textContent="🔴 Failed";qs.textContent="Unavailable";up.textContent=e.message||String(e);as.textContent="Cannot calculate";render();renderDiagnostics();console.error(e);
-  }
-}
-
-document.getElementById("stockSearch").addEventListener("input",renderResults);
-loadTheme();save();render();refreshAll();setInterval(refreshAll,120000);
-</script>
-
-
-</body>
-</html>
+const DEFAULT=[["UOB","U11.SI"],["OCBC","O39.SI"],["DBS","D05.SI"],["Singtel","Z74.SI"],["CICT","C38U.SI"],["Sembcorp","U96.SI"],["ST Engineering","S63.SI"],["DFI Retail","D01.SI"],["Genting Singapore","G13.SI"]];
+let stocks=JSON.parse(localStorage.getItem("sgxV16Stocks")||"null")||DEFAULT,data=[];
+const $=id=>document.getElementById(id), money=x=>x==null?"—":"S$"+Number(x).toFixed(2), date=x=>x?new Date(x).toLocaleString():"—";
+function theme(x){document.documentElement.dataset.theme=x==="midnight"?"":x;localStorage.setItem("sgxTheme",x)}let th=localStorage.getItem("sgxTheme")||"midnight";$("theme").value=th;theme(th);
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]))}
+function sma(p,n){if(!p||p.length<n)return null;let a=p.slice(-n).map(x=>x.c).filter(Number.isFinite);return a.length<n?null:a.reduce((x,y)=>x+y,0)/a.length}
+function rsi(p,n=14){if(!p||p.length<n+1)return null;let a=p.slice(-(n+1)).map(x=>x.c),g=0,l=0;for(let i=1;i<a.length;i++){let d=a[i]-a[i-1];d>0?g+=d:l-=d}return l===0?100:100-100/(1+g/l)}
+function tech(q){let p=q.points||[],pr=q.price,s20=sma(p,20),s50=sma(p,50),r=rsi(p),trend="Unavailable";if(p.length>=20){let a=p.slice(-20).map(x=>x.c);let d=(a.at(-1)-a[0])/a[0]*100;trend=d>1.5?"Uptrend":d<-1.5?"Downtrend":"Sideways"}if(pr==null)return{score:null,s20,s50,r,trend,entry:null,support:null};let s=50;if(trend==="Uptrend")s+=12;if(trend==="Downtrend")s-=14;if(s20!=null)s+=pr>=s20?8:-6;if(s50!=null)s+=pr>=s50?7:-7;if(r!=null)s+=r<35?12:r<50?7:r<=68?3:r<=75?-6:-12;s=Math.max(0,Math.min(100,s));let lo=s20&&s50?Math.min(s20,s50)*.985:pr*.985,hi=s20&&s50?Math.max(s20,s50)*1.002:pr*.998;return{score:Math.round(s),s20,s50,r,trend,entry:[lo,hi],support:s20&&s50?Math.min(s20,s50):lo}}
+function analyse(q){let t=tech(q),c=[[t.score,.30],[q.fundamentalScore,.25],[q.valuationScore,.20],[q.newsScore,.15],[q.eventScore,.10]],sum=0,w=0;c.forEach(x=>{if(Number.isFinite(x[0])){sum+=x[0]*x[1];w+=x[1]}});let score=w?Math.round(sum/w):null,conf=w>=.9?"HIGH":w>=.65?"MEDIUM":"LOW";if([q.fundamentalScore,q.valuationScore,q.newsScore,q.eventScore].filter(Number.isFinite).length>=2&&w>=.65&&conf==="HIGH"){}else if(w<.65)conf="LOW";let inZone=t.entry&&q.price>=t.entry[0]&&q.price<=t.entry[1],v=score>=78&&conf==="HIGH"&&inZone?"BUY":score>=70&&conf!=="LOW"&&inZone?"ACCUMULATE":score>=45?"WAIT FOR PULLBACK":"AVOID / WEAK";return{t,score,conf,v,w}}
+function meter(n,v){return`<div class="meter"><span>${n}</span><div class="bar"><i style="width:${v??0}%"></i></div><b>${v==null?"—":Math.round(v)}</b></div>`}
+function reason(a,q){if(a.conf==="LOW")return"Analysis incomplete: core fundamental/valuation/news/event inputs are not connected. Do not treat the technical score as a full investment forecast.";if(a.v==="BUY")return"Connected signals agree and price is inside the preferred technical zone. Verify the latest announcement before buying.";if(a.v==="ACCUMULATE")return"Constructive setup; use staged buying rather than deploying the full position at once.";return"Current setup does not provide enough margin of safety. Wait for a better price or stronger confirmation."}
+function render(){let rows=[];$("grid").innerHTML="";data.forEach(q=>{let a=analyse(q);rows.push({q,a});let cls=a.v.includes("BUY")?"buy":a.v.includes("ACCUMULATE")?"acc":a.v.includes("WAIT")?"wait":"avoid";let entry=a.t.entry?money(a.t.entry[0])+" – "+money(a.t.entry[1]):"—";$("grid").insertAdjacentHTML("beforeend",`<article class="card"><div class="stockTop"><div><div class="name">${esc(q.name)}</div><div class="symbol">${esc(q.symbol)}</div></div><span class="badge ${cls}">${a.v}</span></div><div class="price">${money(q.price)} <span class="${q.changePct>=0?"up":"down"}" style="font-size:18px">${q.changePct==null?"":(q.changePct>=0?"+":"")+Number(q.changePct).toFixed(2)+"%"}</span></div><div class="time">Quote: ${date(q.marketTime)} • Confidence: <b>${a.conf}</b></div><div class="scores"><div class="score"><small>Overall</small><b>${a.score??"—"}</b></div><div class="score"><small>Technical</small><b>${a.t.score??"—"}</b></div><div class="score"><small>Fundamental</small><b>${q.fundamentalScore??"—"}</b></div><div class="score"><small>Valuation</small><b>${q.valuationScore??"—"}</b></div><div class="score"><small>News</small><b>${q.newsScore??"—"}</b></div></div><div class="meters">${meter("Technical",a.t.score)}${meter("Fundamental",q.fundamentalScore)}${meter("Valuation",q.valuationScore)}${meter("News",q.newsScore)}${meter("Events",q.eventScore)}</div><div class="data"><div class="dataBox"><small>Trend</small><b>${a.t.trend}</b></div><div class="dataBox"><small>RSI 14</small><b>${a.t.r?.toFixed(1)??"—"}</b></div><div class="dataBox"><small>SMA20</small><b>${money(a.t.s20)}</b></div><div class="dataBox"><small>SMA50</small><b>${money(a.t.s50)}</b></div><div class="dataBox"><small>Fair value</small><b>${money(q.fairValue)}</b></div><div class="dataBox"><small>Upside to FV</small><b>${q.fairValue&&q.price?((q.fairValue/q.price-1)*100).toFixed(1)+"%":"—"}</b></div></div><div class="events"><div class="event"><small>📅 Earnings</small><b>${date(q.nextEarnings)}</b></div><div class="event"><small>💰 Dividend</small><b>${q.dividendAmount!=null?money(q.dividendAmount):"Unavailable"}${q.nextExDividend?" • "+date(q.nextExDividend):""}</b></div></div><div class="range"><small>Preferred technical buy zone</small><br><b style="font-size:20px">${entry}</b><br><small>Support: ${money(a.t.support)}</small><div class="explain">${reason(a,q)}</div></div><div class="source">Coverage ${Math.round(a.w*100)}% • ${q.source||"Technical quote feed"}</div></article>`)});$("count").textContent=data.length+" stocks";let valid=rows.filter(x=>x.a.score!=null).sort((x,y)=>y.a.score-x.a.score);$("hc").textContent=valid.filter(x=>x.a.conf==="HIGH").length;if(valid.length){let x=valid[0];$("overall").textContent=x.a.score+"/100";$("verdict").textContent=x.q.name+" — "+x.a.v;$("summary").textContent="Highest model score; confidence "+x.a.conf.toLowerCase()+" with "+Math.round(x.a.w*100)+"% of weighted inputs connected.";$("best").textContent=x.q.name;$("bestEntry").textContent=x.a.t.entry?money(x.a.t.entry[0]):"—"}}
+async function api(path){let r=await fetch(API_BASE.replace(/\/$/,"")+path,{cache:"no-store"});if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json()}
+async function refreshAll(){try{await api("/api/health");$("dot").className="dot ok";$("api").textContent="Connected";let x=await api("/api/quotes");let m=new Map((x.quotes||[]).map(q=>[q.symbol,q]));data=stocks.map(([n,s])=>({...m.get(s),name:n,symbol:s}));$("qs").textContent=(x.quotes||[]).filter(q=>q.price!=null).length+"/"+stocks.length;$("qu").textContent=date(x.updated);for(let p of ["/api/fundamentals","/api/events","/api/news"]){try{let e=await api(p),a=e.items||[];let mm=new Map(a.map(v=>[v.symbol,v]));data=data.map(q=>({...q,...(mm.get(q.symbol)||{})}))}catch(e){}}$("au").textContent=new Date().toLocaleString();let connected=0,total=data.length*5;data.forEach(q=>["price","fundamentalScore","valuationScore","newsScore","eventScore"].forEach(k=>{if(q[k]!=null)connected++}));$("cov").textContent=Math.round(connected/total*100)+"%";render()}catch(e){$("api").textContent="Failed";$("qs").textContent=e.message;$("dot").className="dot";data=stocks.map(([n,s])=>({name:n,symbol:s}));render()}}
+function openModal(h){$("modalBox").innerHTML=h;$("modal").classList.add("open")}function closeModal(){$("modal").classList.remove("open")}
+function addStock(){openModal(`<h2>Add SGX stock</h2><div class="form"><input id="nn" placeholder="Company name"><input id="ss" placeholder="Yahoo symbol, e.g. F34.SI"><div class="controls"><button class="btn primary" onclick="saveAdd()">Add</button><button class="btn" onclick="closeModal()">Cancel</button></div></div>`)}
+function saveAdd(){let n=$("nn").value.trim(),s=$("ss").value.trim().toUpperCase();if(!n||!s)return alert("Enter both fields.");if(stocks.some(x=>x[1]===s))return alert("Already added.");stocks.push([n,s]);localStorage.setItem("sgxV16Stocks",JSON.stringify(stocks));closeModal();refreshAll()}
+function manage(){openModal("<h2>Manage watchlist</h2>"+stocks.map((x,i)=>`<p>${esc(x[0])} <span class=muted>${esc(x[1])}</span> <button class=btn onclick=removeStock(${i})>Remove</button></p>`).join("")+"<button class='btn' onclick='closeModal()'>Close</button>")}
+function removeStock(i){stocks.splice(i,1);localStorage.setItem("sgxV16Stocks",JSON.stringify(stocks));closeModal();refreshAll()}
+function how(){openModal("<h2>How V16 works</h2><p>Technical 30%, fundamentals 25%, valuation 20%, news 15%, events 10%.</p><p>BUY requires a strong overall score, HIGH confidence and price inside the technical entry zone. Missing feeds reduce confidence rather than being guessed.</p><p>Use the fair-value, buy-zone and event fields when those feeds are connected. This is decision support, not financial advice.</p><button class='btn primary' onclick='closeModal()'>Close</button>")}
+refreshAll();setInterval(refreshAll,60000);
+</script></body></html>
