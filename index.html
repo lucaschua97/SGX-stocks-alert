@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- SGX Buy Radar V14.2 — frontend matched to dynamic Cloudflare Worker -->
+<!-- SGX Buy Radar V15.0 — frontend matched to dynamic Cloudflare Worker -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SGX Buy Radar V14.2</title>
+<title>SGX Buy Radar V15.0</title>
 <style>
 :root{--bg:#0b1220;--card:#111c2e;--card2:#17243a;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;--border:#26364f}
 [data-theme=bloomberg]{--bg:#050505;--card:#101010;--card2:#181818;--text:#f5f5f5;--muted:#aaa;--primary:#f59e0b;--good:#00d084;--warn:#ffd166;--bad:#ff4d4d;--border:#303030}
@@ -27,7 +27,7 @@ h1{margin:0;font-size:28px}.sub,.muted{color:var(--muted)}.actions{display:flex;
 .search{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin:14px 0}.result{display:flex;justify-content:space-between;align-items:center;padding:11px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card2)}.result small{display:block;color:var(--muted);margin-top:3px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tag{padding:5px 8px;border-radius:999px;border:1px solid var(--border);font-size:12px;background:var(--card);color:var(--text)}
 footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:700px){header{display:block}.actions{justify-content:flex-start;margin-top:12px}.wrap{padding:14px}.grid{grid-template-columns:1fr}}
 
-/* V14.2 */
+/* V15.0 */
 .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;margin:18px 0}
 .hero-card,.market-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
 .hero-card h2,.market-card h2{margin:0 0 6px;font-size:17px}.hero-big{font-size:34px;font-weight:850;letter-spacing:-.02em}.hero-sub{color:var(--muted);font-size:12px}
@@ -40,12 +40,24 @@ footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(ma
 .chart-wrap{margin-top:12px;background:var(--card2);border-radius:12px;padding:7px}.chart-wrap canvas{width:100%;height:150px;display:block}.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:4px 3px 0}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--primary)}.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}
 .updated-note{font-size:10px;color:var(--muted);margin-top:9px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.signal-row,.event-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.signal-row,.event-grid,.entry-grid{grid-template-columns:1fr 1fr}.quote-price{font-size:27px}}
+
+/* V15 Buy Radar Score */
+.score-wrap{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 11px;border-radius:12px;background:var(--card2);border:1px solid var(--border)}
+.score-ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;border:4px solid var(--primary)}
+.score-meta{flex:1}.score-meta small{display:block;color:var(--muted);font-size:10px}.score-meta b{display:block;font-size:13px;margin-top:2px}
+.score-high{border-color:var(--good);color:var(--good)}.score-mid{border-color:var(--warn);color:var(--warn)}.score-low{border-color:var(--bad);color:var(--bad)}
+.factor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.factor{padding:8px;border-radius:9px;background:var(--card);border:1px solid var(--border)}
+.factor small{display:block;color:var(--muted);font-size:9px}.factor b{display:block;margin-top:2px;font-size:11px}
+.data-limits{margin-top:9px;font-size:10px;color:var(--muted);line-height:1.4}
+.fundamental-box{margin-top:9px;padding:9px;border-radius:9px;border:1px dashed var(--border);font-size:10px;color:var(--muted)}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div><h1>📈 SGX Buy Radar <span style="color:var(--primary)">V14.2</span></h1><div class="sub">SGX watchlist • quotes • events • trend & entry decision support</div></div>
+<div><h1>📈 SGX Buy Radar <span style="color:var(--primary)">V15.0</span></h1><div class="sub">SGX watchlist • quotes • events • trend & entry decision support</div></div>
 <div class="actions">
 <button class="btn primary" onclick="openAdd()">＋ Add Stock</button>
 <button class="btn" onclick="openManage()">⚙ Manage</button><button class="btn" onclick="openGuide()">❓ How it works</button><button class="btn" onclick="openDiagnostics()">🩺 Diagnostics</button>
@@ -56,7 +68,7 @@ footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(ma
 <div class="status">
 <div class="pill">API: <b id="apiStatus">Checking…</b></div><div class="pill">Quotes: <b id="quoteStatus">—</b></div><div class="pill">Quote data updated: <b id="updated">—</b></div><div class="pill">Analysis: <b id="analysisStatus">Pending</b></div><div class="pill">Watchlist: <b id="count">0</b></div>
 </div>
-<div class="note"><b>V14.2:</b> Quotes come through your Cloudflare Worker. Trend, RSI, moving averages and the entry zone are calculated from the returned price history. Event buttons are always visible; an event is only displayed when a backend feed actually returns it. Quote time and analysis time are shown separately.</div>
+<div class="note"><b>V15.0:</b> Quotes come through your Cloudflare Worker. Buy Radar Score, trend, RSI, moving averages and the technical entry zone are calculated from the returned price history. Event buttons are always visible; an event is only displayed when a backend feed actually returns it. Quote time and analysis time are shown separately.</div>
 
 <div class="hero-grid">
   <div class="hero-card">
@@ -118,15 +130,16 @@ footer{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.5}@media(ma
 <p><b style="color:var(--text)">3. Quote timestamp:</b> “Quote data updated” is when the API returned quote data. It is not a market-open signal and does not mean a recommendation was recalculated.</p>
 <p><b style="color:var(--text)">4. Missing price:</b> “⚠ DATA UNAVAILABLE” means the upstream provider did not return a usable price for that symbol. The site will not invent one.</p>
 <p><b style="color:var(--text)">5. Events:</b> A separate event feed should provide earnings, dividend announcement/ex-dividend/payment dates and an “Events updated” timestamp.</p>
-<p><b style="color:var(--text)">6. Analysis:</b> A separate analysis engine should combine price/trend, valuation, earnings, dividends and news to produce BUY / WAIT / HOLD / AVOID, with Buy Range, Lock-in Price, reasons and an “Analysis updated” timestamp.</p>
+<p><b style="color:var(--text)">6. Analysis:</b> V15 calculates a transparent <b>Buy Radar Score / 100</b> from the live price history returned by the Worker: trend, price vs SMA20/SMA50, RSI, recent momentum and position inside the recent range. The website does <b>not</b> pretend that fundamentals or news are connected unless a backend endpoint actually supplies them.</p>
 <p><b style="color:var(--text)">7. Refresh:</b> Use ↻ Refresh for an immediate quote request. Automatic quote refresh runs every 2 minutes.</p>
 <hr style="border:0;border-top:1px solid var(--border)">
-<p><b style="color:var(--text)">Current V13.1 status:</b> Watchlist, themes, Cloudflare dynamic quote connection, quote timestamp, automatic refresh, diagnostics and missing-data handling are implemented. Multi-provider fallback, event data and the dynamic BUY/WAIT/HOLD engine require additional backend endpoints.</p>
+<p><b style="color:var(--text)">Current V15 status:</b> Watchlist, themes, Cloudflare dynamic quote connection, quote timestamp, automatic refresh, diagnostics and missing-data handling are implemented. Multi-provider fallback, event data and the dynamic BUY/WAIT/HOLD engine require additional backend endpoints.</p>
 </div></div></div>
+
 
 <script>
 const API_BASE="https://sgstock.lucaschuaweiliat.workers.dev";
-const KEY="sgx_buy_radar_v14_2_watchlist", THEME_KEY="sgx_buy_radar_v14_2_theme";
+const KEY="sgx_buy_radar_v15_watchlist", THEME_KEY="sgx_buy_radar_v15_theme";
 
 const CATALOG=[
 ["DBS","DBS Group Holdings Ltd","D05.SI"],["OCBC","Oversea-Chinese Banking Corporation","O39.SI"],
@@ -176,138 +189,162 @@ const CATALOG=[
 const DEFAULT=["U11.SI","D05.SI","O39.SI","Z74.SI","U96.SI","C38U.SI","1KZ.SI","S63.SI","BN4.SI"];
 let watchlist=loadWatchlist(), quotes={}, events={};
 
-function loadWatchlist(){
-  try{const x=JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(x)&&x.length)return x.filter(Boolean)}
-  catch(e){}
-  return DEFAULT.slice();
-}
-function save(){localStorage.setItem(KEY,JSON.stringify(watchlist)); const c=document.getElementById("count"); if(c)c.textContent=watchlist.length}
+function loadWatchlist(){try{const x=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(x)&&x.length)return x.filter(Boolean)}catch(e){}return DEFAULT.slice()}
+function save(){localStorage.setItem(KEY,JSON.stringify(watchlist));const c=document.getElementById("count");if(c)c.textContent=watchlist.length}
 function setTheme(t){document.documentElement.dataset.theme=t==="midnight"?"":t;localStorage.setItem(THEME_KEY,t)}
-function loadTheme(){const t=localStorage.getItem(THEME_KEY)||"midnight"; const el=document.getElementById("theme"); if(el)el.value=t;setTheme(t)}
+function loadTheme(){const t=localStorage.getItem(THEME_KEY)||"midnight";const el=document.getElementById("theme");if(el)el.value=t;setTheme(t)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function info(s){return CATALOG.find(x=>x[2]===s)||[s,s,s]}
 function num(v){const n=Number(v);return Number.isFinite(n)?n:null}
-function getPrice(q){
-  if(!q)return null;
-  for(const v of [q.price,q.regularMarketPrice,q.lastPrice,q.close,q.c]){const n=num(v);if(n!==null)return n}
-  const p=Array.isArray(q.points)?q.points.filter(x=>num(x?.c)!==null):[];
-  return p.length?num(p[p.length-1].c):null;
-}
+function getPrice(q){if(!q)return null;for(const v of [q.price,q.regularMarketPrice,q.lastPrice,q.close,q.c]){const n=num(v);if(n!==null)return n}const p=getPoints(q);return p.length?p[p.length-1].c:null}
 function getPoints(q){return Array.isArray(q?.points)?q.points.map(p=>({t:Number(p.t),c:num(p.c),o:num(p.o),h:num(p.h),l:num(p.l),v:num(p.v)})).filter(p=>p.c!==null):[]}
 function money(n){return n===null||!Number.isFinite(n)?"—":`S$${n.toFixed(2)}`}
 function pct(n){return n===null||!Number.isFinite(n)?"—":`${n>=0?"+":""}${n.toFixed(2)}%`}
 function fmtTime(s){if(!s)return"—";try{return new Date(s).toLocaleString()}catch(e){return"—"}}
 
 function sma(a,n){if(a.length<n)return null;const x=a.slice(-n);return x.reduce((s,v)=>s+v,0)/n}
-function rsi(a,n=14){
-  if(a.length<n+1)return null;
-  let gain=0,loss=0;
-  for(let i=a.length-n;i<a.length;i++){const d=a[i]-a[i-1];if(d>0)gain+=d;else loss-=d}
-  if(loss===0)return 100;
-  return 100-(100/(1+gain/loss));
-}
-function slopePct(a,n=10){
-  if(a.length<n)return null;
-  const x=a.slice(-n), first=x[0],last=x[x.length-1];
-  return first?((last-first)/first)*100:null;
-}
+function rsi(a,n=14){if(a.length<n+1)return null;let gain=0,loss=0;for(let i=a.length-n;i<a.length;i++){const d=a[i]-a[i-1];if(d>0)gain+=d;else loss-=d}if(loss===0)return 100;return 100-(100/(1+gain/loss))}
+function slopePct(a,n=20){if(a.length<n)return null;const x=a.slice(-n),first=x[0],last=x[x.length-1];return first?((last-first)/first)*100:null}
+function clamp(n,a=0,b=100){return Math.max(a,Math.min(b,n))}
+
 function analysis(q){
   const pts=getPoints(q), a=pts.map(p=>p.c), price=getPrice(q);
-  if(price===null||a.length<3)return {ok:false,decision:"WAIT",trend:"Unavailable",rsi:null,s20:null,s50:null,entry:null,low:null,high:null,reason:"Not enough usable price history"};
-  const s20=sma(a,Math.min(20,a.length)), s50=a.length>=50?sma(a,50):null, r=rsi(a,14), sl=slopePct(a,Math.min(10,a.length));
-  const recent=a.slice(-Math.min(20,a.length)), low=Math.min(...recent), high=Math.max(...recent);
-  const base=s20??price, entryLow=Math.max(0,Math.min(base,price,low)*0.985), entryHigh=Math.max(entryLow,Math.min(base,price,low)*1.005);
+  if(price===null||a.length<10)return {ok:false,score:null,decision:"WAIT",trend:"Unavailable",rsi:null,s20:null,s50:null,entryLow:null,entryHigh:null,lock:null,reason:"Not enough usable price history"};
+  const s20=sma(a,20), s50=sma(a,50), r=rsi(a,14), sl=slopePct(a,20);
+  const recent=a.slice(-Math.min(50,a.length)), low=Math.min(...recent), high=Math.max(...recent), range=high-low||1;
+  const pos=clamp(((price-low)/range)*100);
   let trend="Sideways";
-  if(sl!==null && sl>1.0 && (!s20||price>=s20))trend="Bullish";
-  else if(sl!==null && sl<-1.0 && (!s20||price<s20))trend="Bearish";
-  let decision="WAIT";
-  if(entryLow!==null && price<=entryHigh && (r===null||r<65))decision="BUY ZONE";
-  else if(trend==="Bullish" && r!==null && r>72)decision="HOLD / DON'T CHASE";
-  else if(trend==="Bearish")decision="WAIT";
-  else decision="MONITOR";
+  if(sl!==null&&sl>1&&price>=(s20??price))trend="Bullish";
+  else if(sl!==null&&sl<-1&&price<(s20??price))trend="Bearish";
+
+  // Transparent technical scoring only. It deliberately does not claim news/fundamental coverage.
+  const trendScore=trend==="Bullish"?90:trend==="Sideways"?55:20;
+  const maScore=s20===null?50:(price<=s20*1.005?85:price<=s20*1.03?65:35);
+  const rsiScore=r===null?50:(r<30?95:r<45?85:r<60?75:r<70?60:r<80?35:15);
+  const momentumScore=sl===null?50:(sl>3?80:sl>1?70:sl>-1?55:sl>-3?35:20);
+  const rangeScore=pos<=35?90:pos<=55?75:pos<=70?55:pos<=85?35:15;
+  const score=Math.round(
+    trendScore*.25+
+    maScore*.20+
+    rsiScore*.20+
+    momentumScore*.15+
+    rangeScore*.20
+  );
+
+  const base=Math.min(price,s20??price,low);
+  const entryLow=Math.max(0,base*.985);
+  const entryHigh=Math.max(entryLow,base*1.005);
   const lock=s50??s20??low;
-  const reason=decision==="BUY ZONE"?"Price is near the calculated technical entry zone."
-    :decision==="HOLD / DON'T CHASE"?"Trend is positive but momentum looks extended; avoid chasing."
-    :decision==="WAIT"?"Price/trend does not currently meet the technical entry rule."
-    :"Mixed signals; monitor price against the entry zone.";
-  return {ok:true,price,s20,s50,rsi:r,trend,decision,entryLow,entryHigh,lock,low,high,reason,sl};
+
+  let decision="MONITOR";
+  if(score>=78 && price<=entryHigh)decision="BUY ZONE";
+  else if(score>=78 && price>entryHigh)decision="HOLD / DON'T CHASE";
+  else if(score<45||trend==="Bearish")decision="WAIT";
+
+  const reason=decision==="BUY ZONE"
+    ?"High technical score and price is near the calculated entry zone."
+    :decision==="HOLD / DON'T CHASE"
+    ?"Technical setup is strong, but price is above the preferred entry zone."
+    :decision==="WAIT"
+    ?"Technical score or trend is weak; wait for a better setup."
+    :"Mixed technical signals; monitor the entry zone.";
+
+  return {ok:true,price,s20,s50,rsi:r,trend,score,decision,entryLow,entryHigh,lock,low,high,pos,sl,
+    factors:{trend:trendScore,ma:maScore,rsi:rsiScore,momentum:momentumScore,range:rangeScore},reason};
 }
 
 function decisionClass(d){return d==="BUY ZONE"?"buy":d==="HOLD / DON'T CHASE"?"hold":"wait"}
-function drawChart(canvas,pts,a){
+function scoreClass(s){return s>=78?"score-high":s>=55?"score-mid":"score-low"}
+
+function drawChart(canvas,pts){
   if(!canvas||!pts.length)return;
   const dpr=devicePixelRatio||1,w=canvas.clientWidth||500,h=150;
   canvas.width=w*dpr;canvas.height=h*dpr;
   const c=canvas.getContext("2d");c.scale(dpr,dpr);c.clearRect(0,0,w,h);
-  const vals=pts.map(p=>p.c), min=Math.min(...vals),max=Math.max(...vals),range=max-min||1;
+  const vals=pts.map(p=>p.c),min=Math.min(...vals),max=Math.max(...vals),range=max-min||1;
   c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()||"#3b82f6";
   c.lineWidth=2;c.beginPath();
-  vals.forEach((v,i)=>{const x=8+i*(w-16)/Math.max(1,vals.length-1),y=h-12-(v-min)/(range)*(h-24);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});c.stroke();
-  c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--good").trim()||"#22c55e";
-  const s20=sma(vals,Math.min(20,vals.length));
-  if(s20!==null){const y=h-12-(s20-min)/range*(h-24);c.setLineDash([5,4]);c.beginPath();c.moveTo(8,y);c.lineTo(w-8,y);c.stroke();c.setLineDash([])}
+  vals.forEach((v,i)=>{const x=8+i*(w-16)/Math.max(1,vals.length-1),y=h-12-(v-min)/range*(h-24);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});c.stroke();
+  const s20=sma(vals,20);
+  if(s20!==null){c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--good").trim()||"#22c55e";const y=h-12-(s20-min)/range*(h-24);c.setLineDash([5,4]);c.beginPath();c.moveTo(8,y);c.lineTo(w-8,y);c.stroke();c.setLineDash([])}
 }
 
 function card(q){
-  const sym=q.symbol, x=info(sym), price=getPrice(q), pts=getPoints(q), an=analysis(q), ev=events[sym]||{};
-  const ch=num(q.changePct), decision=an.ok?an.decision:"WAIT";
-  const ex=ev.exDividend?fmtTime(ev.exDividend):"Unavailable";
-  const earn=ev.earnings?fmtTime(ev.earnings):"Unavailable";
+  const sym=q.symbol,x=info(sym),price=getPrice(q),pts=getPoints(q),an=analysis(q),ev=events[sym]||{},ch=num(q.changePct);
+  const decision=an.ok?an.decision:"WAIT",score=an.score;
+  const earn=ev.earnings?fmtTime(ev.earnings):"Unavailable",ex=ev.exDividend?fmtTime(ev.exDividend):"Unavailable";
   const divRate=num(ev.dividendRate);
-  const priceText=money(price), chText=pct(ch);
+  const scoreText=score===null?"—":score;
   return `<article class="card">
-    <div class="card-headline"><div><div class="name">${esc(x[0])}</div><div class="ticker">${esc(sym)} • ${esc(x[1])}</div></div>
-    <span class="decision ${decisionClass(decision)}">${esc(decision)}</span></div>
-    <div class="quote-line"><div class="quote-price">${priceText}</div><div class="${ch!==null?(ch>=0?'good':'bad'):'neutral'}">${chText}</div></div>
+    <div class="card-headline"><div><div class="name">${esc(x[0])}</div><div class="ticker">${esc(sym)} • ${esc(x[1])}</div></div><span class="decision ${decisionClass(decision)}">${esc(decision)}</span></div>
+    <div class="quote-line"><div class="quote-price">${money(price)}</div><div class="${ch!==null?(ch>=0?'good':'bad'):'neutral'}">${pct(ch)}</div></div>
     <div class="quote-time">Quote: ${fmtTime(q.marketTime||q.updated)}</div>
+
+    <div class="score-wrap">
+      <div class="score-ring ${scoreClass(score??0)}">${scoreText}</div>
+      <div class="score-meta"><small>BUY RADAR SCORE / 100</small><b>${an.ok?esc(an.reason):"Technical analysis unavailable"}</b></div>
+    </div>
+
     <div class="signal-row">
-      <div class="signal-box"><small>Trend</small><b>${an.ok?esc(an.trend):"Unavailable"}</b></div>
+      <div class="signal-box"><small>Trend</small><b>${an.ok?esc(an.trend):"—"}</b></div>
       <div class="signal-box"><small>RSI 14</small><b>${an.rsi===null?"—":an.rsi.toFixed(1)}</b></div>
       <div class="signal-box"><small>SMA 20</small><b>${money(an.s20)}</b></div>
       <div class="signal-box"><small>SMA 50</small><b>${money(an.s50)}</b></div>
     </div>
+
+    <div class="factor-grid">
+      <div class="factor"><small>Trend factor</small><b>${an.ok?an.factors.trend:"—"}/100</b></div>
+      <div class="factor"><small>MA factor</small><b>${an.ok?an.factors.ma:"—"}/100</b></div>
+      <div class="factor"><small>RSI factor</small><b>${an.ok?an.factors.rsi:"—"}/100</b></div>
+      <div class="factor"><small>Momentum</small><b>${an.ok?an.factors.momentum:"—"}/100</b></div>
+      <div class="factor"><small>Range position</small><b>${an.ok?an.factors.range:"—"}/100</b></div>
+      <div class="factor"><small>News / valuation</small><b>Not connected</b></div>
+    </div>
+
     <div class="event-grid">
       <button class="event-btn" onclick="showEvent('${sym}','earnings')"><small>📅 Earnings</small><b>${esc(earn)}</b></button>
       <button class="event-btn" onclick="showEvent('${sym}','dividend')"><small>💰 Dividend</small><b>${esc(ex)}${divRate!==null?` • ${money(divRate)}`:""}</b></button>
       <button class="event-btn" onclick="showEvent('${sym}','trend')"><small>📈 Trend</small><b>${an.ok?esc(an.trend):"Unavailable"}</b></button>
       <button class="event-btn" onclick="showEvent('${sym}','entry')"><small>🎯 Entry</small><b>${an.ok?`${money(an.entryLow)}–${money(an.entryHigh)}`:"Unavailable"}</b></button>
     </div>
+
     <div class="entry-panel">
       <div class="entry-grid">
-        <div><small>Preferred buy range</small><b>${an.ok?`${money(an.entryLow)} – ${money(an.entryHigh)}`:"—"}</b></div>
-        <div><small>Lock-in / support</small><b>${money(an.lock)}</b></div>
-        <div><small>20-period range</small><b>${an.ok?`${money(an.low)} – ${money(an.high)}`:"—"}</b></div>
+        <div><small>Preferred technical buy range</small><b>${an.ok?`${money(an.entryLow)} – ${money(an.entryHigh)}`:"—"}</b></div>
+        <div><small>Lock-in / support reference</small><b>${money(an.lock)}</b></div>
+        <div><small>Recent intraday range</small><b>${an.ok?`${money(an.low)} – ${money(an.high)}`:"—"}</b></div>
       </div>
-      <div class="updated-note">${esc(an.reason)} Analysis calculated locally from returned price history; it is not a news/fundamental forecast.</div>
+      <div class="updated-note">${esc(an.reason)} Technical score only. It does not include fundamentals, analyst targets or live news unless a connected backend feed supplies them.</div>
     </div>
+
+    <div class="fundamental-box"><b>Fundamental / news status:</b> Not connected in V15. This prevents the dashboard from pretending that a technical score is a full investment forecast.</div>
     <div class="chart-wrap"><canvas id="chart-${esc(sym.replace(/[^A-Za-z0-9]/g,""))}"></canvas><div class="legend">● Price &nbsp; ┄ SMA20</div></div>
     ${q.error&&!price?`<div class="banner"><b>Data unavailable:</b> ${esc(q.error)}</div>`:""}
   </article>`;
 }
 
 function render(){
-  const box=document.getElementById("watchlist"); if(!box)return;
+  const box=document.getElementById("watchlist");if(!box)return;
   if(!watchlist.length){box.innerHTML='<div class="empty">Watchlist is empty.</div>';return}
   box.innerHTML=watchlist.map(s=>card(quotes[s]||{symbol:s,price:null,points:[]})).join("");
-  watchlist.forEach(s=>{const q=quotes[s];if(q){const id="chart-"+s.replace(/[^A-Za-z0-9]/g,"");drawChart(document.getElementById(id),getPoints(q),getPoints(q).map(p=>p.c))}});
+  watchlist.forEach(s=>{const q=quotes[s];if(q)drawChart(document.getElementById("chart-"+s.replace(/[^A-Za-z0-9]/g,"")),getPoints(q))});
   updateDashboard();
 }
+
 function updateDashboard(){
-  const valid=watchlist.map(s=>quotes[s]).filter(q=>getPrice(q)!==null);
-  const analyses=valid.map(analysis).filter(x=>x.ok);
-  const buys=analyses.filter(x=>x.decision==="BUY ZONE").length;
-  const bulls=analyses.filter(x=>x.trend==="Bullish").length;
-  document.getElementById("marketHeadline").textContent=valid.length?`${buys} stock${buys===1?"":"s"} in technical buy zone`:"Waiting for market data…";
-  document.getElementById("marketSub").textContent=valid.length?`${valid.length}/${watchlist.length} stocks have usable prices • ${bulls} bullish trend signal${bulls===1?"":"s"}`:"The dashboard will not invent a price or event date.";
-  const nextD=Object.values(events).map(e=>e.exDividend).filter(Boolean).sort()[0];
-  const nextE=Object.values(events).map(e=>e.earnings).filter(Boolean).sort()[0];
+  const valid=watchlist.map(s=>quotes[s]).filter(q=>getPrice(q)!==null), a=valid.map(analysis).filter(x=>x.ok);
+  const buys=a.filter(x=>x.decision==="BUY ZONE").length, bulls=a.filter(x=>x.trend==="Bullish").length;
+  const avg=a.length?Math.round(a.reduce((s,x)=>s+x.score,0)/a.length):null;
+  document.getElementById("marketHeadline").textContent=avg!==null?`Buy Radar average: ${avg}/100`:"Waiting for market data…";
+  document.getElementById("marketSub").textContent=valid.length?`${valid.length}/${watchlist.length} stocks have usable prices • ${buys} BUY ZONE • ${bulls} bullish • technical score only`:"The dashboard will not invent a price or event date.";
+  const nextD=Object.values(events).map(e=>e.exDividend).filter(Boolean).sort()[0],nextE=Object.values(events).map(e=>e.earnings).filter(Boolean).sort()[0];
   document.getElementById("nextDividend").textContent=nextD?fmtTime(nextD):"Unavailable";
   document.getElementById("nextEarnings").textContent=nextE?fmtTime(nextE):"Unavailable";
-  document.getElementById("watchTrend").textContent=analyses.length?`${bulls}/${analyses.length} bullish`:"—";
+  document.getElementById("watchTrend").textContent=a.length?`${bulls}/${a.length} bullish`:"—";
 }
+
 function renderResults(){
-  const q=document.getElementById("stockSearch").value.trim().toLowerCase();
-  const a=CATALOG.filter(x=>!q||x.some(v=>String(v).toLowerCase().includes(q)));
+  const q=document.getElementById("stockSearch").value.trim().toLowerCase(),a=CATALOG.filter(x=>!q||x.some(v=>String(v).toLowerCase().includes(q)));
   document.getElementById("results").innerHTML=a.slice(0,20).map(x=>`<div class="result"><div><b>${esc(x[0])}</b><small>${esc(x[1])} • ${esc(x[2])}</small></div><button class="btn ${watchlist.includes(x[2])?"":"primary"}" onclick="toggleStock('${x[2]}')">${watchlist.includes(x[2])?"✓ Added":"＋ Add"}</button></div>`).join("")||'<div class="empty">No match. Try a .SI ticker.</div>';
 }
 function openAdd(){document.getElementById("addModal").classList.add("show");document.getElementById("stockSearch").focus();renderResults()}
@@ -321,19 +358,18 @@ function addCustom(){let s=document.getElementById("customTicker").value.trim().
 function renderManage(){document.getElementById("manageList").innerHTML=watchlist.map(s=>{let x=info(s);return `<div class="result"><div><b>${esc(x[0])}</b><small>${esc(x[1])} • ${esc(s)}</small></div><button class="btn" onclick="toggleStock('${s}')">Remove</button></div>`}).join("")||'<div class="empty">Watchlist empty.</div>'}
 function resetWatchlist(){watchlist=DEFAULT.slice();save();closeModal("manageModal");refreshAll()}
 function showEvent(sym,type){
-  const q=quotes[sym],an=analysis(q||{}),ev=events[sym]||{},x=info(sym);
-  let msg="";
+  const q=quotes[sym],an=analysis(q||{}),ev=events[sym]||{},x=info(sym);let msg="";
   if(type==="earnings")msg=ev.earnings?`Next earnings: ${fmtTime(ev.earnings)}`:"No earnings date was returned by the current backend feed.";
-  if(type==="dividend")msg=ev.exDividend?`Next ex-dividend: ${fmtTime(ev.exDividend)}${ev.dividendRate?`\\nAmount: ${money(Number(ev.dividendRate))}`:""}`:"No future dividend event was returned by the current backend feed.";
-  if(type==="trend")msg=an.ok?`Trend: ${an.trend}\\nRSI: ${an.rsi?.toFixed(1)??"—"}\\nSMA20: ${money(an.s20)}\\nSMA50: ${money(an.s50)}`:"Not enough price history.";
-  if(type==="entry")msg=an.ok?`Preferred technical entry: ${money(an.entryLow)} – ${money(an.entryHigh)}\\nLock-in/support: ${money(an.lock)}\\nCurrent: ${money(getPrice(q))}`:"Not enough price data.";
-  alert(`${x[0]} (${sym})\\n\\n${msg}`);
+  if(type==="dividend")msg=ev.exDividend?`Next ex-dividend: ${fmtTime(ev.exDividend)}${ev.dividendRate?`\nAmount: ${money(Number(ev.dividendRate))}`:""}`:"No future dividend event was returned by the current backend feed.";
+  if(type==="trend")msg=an.ok?`Trend: ${an.trend}\nScore: ${an.score}/100\nRSI: ${an.rsi?.toFixed(1)??"—"}\nSMA20: ${money(an.s20)}\nSMA50: ${money(an.s50)}`:"Not enough price history.";
+  if(type==="entry")msg=an.ok?`Preferred technical entry: ${money(an.entryLow)} – ${money(an.entryHigh)}\nLock-in/support reference: ${money(an.lock)}\nCurrent: ${money(getPrice(q))}\n\nThis is technical decision support, not a guaranteed prediction.`:"Not enough price data.";
+  alert(`${x[0]} (${sym})\n\n${msg}`);
 }
 function renderDiagnostics(){
-  const body=document.getElementById("diagBody"); if(!body)return;
+  const body=document.getElementById("diagBody");if(!body)return;
   const rows=watchlist.map(s=>{const q=quotes[s],p=getPrice(q);return `<div class="result"><div><b>${esc(info(s)[0])}</b><small>${esc(s)}</small></div><div class="${p!==null?"diagok":"diagbad"}">${p!==null?"✓ "+money(p):"✕ No usable price"}</div></div>`}).join("");
   const ok=watchlist.filter(s=>getPrice(quotes[s])!==null).length;
-  body.innerHTML=`<div class="banner"><b>Worker:</b> ${esc(API_BASE)}<br><b>Quote coverage:</b> ${ok}/${watchlist.length}<br><b>Events:</b> ${Object.keys(events).length}/${watchlist.length}<br><b>Last refresh:</b> ${new Date().toLocaleString()}</div>${rows}`;
+  body.innerHTML=`<div class="banner"><b>Worker:</b> ${esc(API_BASE)}<br><b>Quote coverage:</b> ${ok}/${watchlist.length}<br><b>Events:</b> ${Object.keys(events).length}/${watchlist.length}<br><b>Analysis:</b> ${ok? "Technical scoring available":"Waiting for quote data"}<br><b>Last refresh:</b> ${new Date().toLocaleString()}</div>${rows}`;
 }
 
 async function loadEvents(){
@@ -351,27 +387,21 @@ async function refreshAll(){
   try{
     const r=await fetch(`${API_BASE}/api/quotes?symbols=${encodeURIComponent(watchlist.join(","))}&v=${Date.now()}`,{cache:"no-store",headers:{"Accept":"application/json"}});
     if(!r.ok)throw new Error(`Worker HTTP ${r.status}`);
-    const j=await r.json();
-    if(!Array.isArray(j.quotes))throw new Error(j.error||"Invalid /api/quotes response");
+    const j=await r.json();if(!Array.isArray(j.quotes))throw new Error(j.error||"Invalid /api/quotes response");
     quotes=Object.fromEntries(j.quotes.map(q=>[q.symbol,q]));
     const received=watchlist.filter(s=>getPrice(quotes[s])!==null).length;
-    api.textContent="🟢 Connected";qs.textContent=`${received}/${watchlist.length}`;
-    up.textContent=j.updated?fmtTime(j.updated):new Date().toLocaleString();
-    render();
-    await loadEvents();
-    render();
-    as.textContent=`🟢 Local technical analysis • ${new Date().toLocaleTimeString()}`;
-    renderDiagnostics();
+    api.textContent="🟢 Connected";qs.textContent=`${received}/${watchlist.length}`;up.textContent=j.updated?fmtTime(j.updated):new Date().toLocaleString();
+    render();await loadEvents();render();
+    as.textContent=`🟢 Technical score calculated • ${new Date().toLocaleTimeString()}`;renderDiagnostics();
   }catch(e){
-    api.textContent="🔴 Failed";qs.textContent="Unavailable";up.textContent=e.message||String(e);as.textContent="Cannot calculate";
-    render();renderDiagnostics();
-    console.error(e);
+    api.textContent="🔴 Failed";qs.textContent="Unavailable";up.textContent=e.message||String(e);as.textContent="Cannot calculate";render();renderDiagnostics();console.error(e);
   }
 }
 
 document.getElementById("stockSearch").addEventListener("input",renderResults);
 loadTheme();save();render();refreshAll();setInterval(refreshAll,120000);
 </script>
+
 
 </body>
 </html>
